@@ -1,0 +1,14 @@
+{
+  "game": "skyrim-se",
+  "gameDirectory": null,
+  "outputDirectory": "data",
+  "reportsDirectory": "reports",
+  "maxConcurrency": 2,
+  "lowPriorityProcess": true,
+  "duckDbMemoryLimit": "4GB",
+  "duckDbThreads": 2,
+  "enableCacheReuse": true,
+  "computeBsaFullSha256": false,
+  "includeExternalMods": false,
+  "classificationOverridesPath": "config/classification_overrides.json"
+}

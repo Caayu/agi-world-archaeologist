@@ -1,0 +1,12 @@
+<Project>
+  <Target Name="FixNativeNiflyReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'niflycpp'" />
+      <None Include="$(NuGetPackageRoot)niflysharp\2.0.4\lib\net10.0\niflycpp.dll"
+            Condition="Exists('$(NuGetPackageRoot)niflysharp\2.0.4\lib\net10.0\niflycpp.dll')"
+            CopyToOutputDirectory="PreserveNewest"
+            Link="niflycpp.dll"
+            Visible="false" />
+    </ItemGroup>
+  </Target>
+</Project>

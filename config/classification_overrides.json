@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "Deterministic manual overrides for semantic families, interior categories, and settlement buildings.",
+  "objectFamilyOverrides": {
+    "Skyrim.esm:0000000F": {
+      "family": "Objetos domésticos",
+      "subfamily": "Moeda",
+      "note": "Gold001 (Septim) classified explicitly as currency/domestic exchange item."
+    }
+  },
+  "interiorCategoryOverrides": {
+    "WhiterunBreezehome": "Casas comuns",
+    "WhiterunBanneredMare": "Tavernas",
+    "WhiterunDragonsreach": "Castelos",
+    "WhiterunArcadiasCauldron": "Laboratórios alquímicos",
+    "WhiterunBelethorsGeneralGoods": "Lojas",
+    "WhiterunWarmaidens": "Ferreiros",
+    "WhiterunTempleofKynareth": "Templos",
+    "WhiterunJorrvaskr": "Quartéis",
+    "SolitudeBluePalace": "Castelos",
+    "SolitudeProudspireManor": "Mansões",
+    "RiftenHoneyside": "Casas comuns",
+    "WindhelmHjerim": "Mansões",
+    "MarkarthVlindrelHall": "Mansões",
+    "WinterholdTheArcanaeum": "Bibliotecas"
+  },
+  "buildingPurposeOverrides": {}
+}

@@ -1,0 +1,65 @@
+# Build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Python isolated environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local analytical databases, Parquet datasets, and caches (may contain local installation metadata)
+data/
+cache/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Never version proprietary game files or raw text dumps
+*.esm
+*.esp
+*.esl
+*.bsa
+*.ba2
+*.nif
+*.dds
+*.hkx
+*.fuz
+*.xwm
+*.wav
+
+# Proprietary strings, scripts, saves and other extracted content
+*.strings
+*.dlstrings
+*.ilstrings
+*.pex
+*.ess
+*.skse
+*.bik
+*.bk2
+*.ogg
+*.mp3
+
+# Dependencies, local settings, credentials and temporary files
+node_modules/
+packages/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+*.tmp
+*.bak
+*.dll
+*.exe
+*.pdb
+TestResults/
+.pytest_cache/
+config/world-archaeologist.json
+config/*.local.json

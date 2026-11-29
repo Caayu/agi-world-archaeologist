@@ -1,0 +1,12 @@
+[project]
+name = "agi-world-archaeologist-analysis"
+version = "0.1.0"
+description = "Complementary spatial, topological, and statistical analysis suite for AGI Research — World Archaeologist v0.1"
+requires-python = "==3.12.*"
+dependencies = [
+    "duckdb==1.5.6",
+    "numpy==2.2.3",
+    "scipy==1.15.2",
+    "pyarrow==19.0.1",
+    "networkx==3.4.2",
+]

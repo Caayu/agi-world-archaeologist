@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Analysis/">
+    <Project Path="src/Analysis/WorldArchaeologist.Analysis.csproj" />
+  </Folder>
+  <Folder Name="/src/CLI/">
+    <Project Path="src/CLI/WorldArchaeologist.Cli.csproj" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/WorldArchaeologist.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/Extractors/" />
+  <Folder Name="/src/Extractors/Skyrim/">
+    <Project Path="src/Extractors/Skyrim/WorldArchaeologist.Extractors.Skyrim.csproj" />
+  </Folder>
+  <Folder Name="/src/Normalization/">
+    <Project Path="src/Normalization/WorldArchaeologist.Normalization.csproj" />
+  </Folder>
+  <Folder Name="/src/Reporting/">
+    <Project Path="src/Reporting/WorldArchaeologist.Reporting.csproj" />
+  </Folder>
+  <Folder Name="/src/Storage/">
+    <Project Path="src/Storage/WorldArchaeologist.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorldArchaeologist.Tests/WorldArchaeologist.Tests.csproj" />
+  </Folder>
+</Solution>

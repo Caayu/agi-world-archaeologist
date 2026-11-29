@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>WorldArchaeologist.Analysis</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\WorldArchaeologist.Core.csproj" />
+    <ProjectReference Include="..\Normalization\WorldArchaeologist.Normalization.csproj" />
+    <ProjectReference Include="..\Storage\WorldArchaeologist.Storage.csproj" />
+  </ItemGroup>
+</Project>

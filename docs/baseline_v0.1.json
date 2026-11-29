@@ -1,0 +1,1580 @@
+{
+  "attribution": "Recovered Gemini Carbon v0.1; pre-correction state",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 783,
+      "sha256": "a573717ada3a8655be0510094f381d75149d6686f592ea38e9f8ca58feaaaef5"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3525,
+      "sha256": "069bc539f5e99d795585c77cc98f6f4f7ba5c1c8ee80319653190a035fe2433b"
+    },
+    {
+      "path": "analysis/architecture/analyze_architecture.py",
+      "bytes": 40100,
+      "sha256": "24cfea73b496d3d7d7c73c38750c0ab6a8d575697fa6c35be430981a7fa4651b"
+    },
+    {
+      "path": "analysis/assets/analyze_assets.py",
+      "bytes": 19550,
+      "sha256": "4cae3ccb22a9ead936366da6a36a57496a517d08d2762aec8288264d4d5cb29c"
+    },
+    {
+      "path": "analysis/build_dashboard_and_verification.py",
+      "bytes": 72876,
+      "sha256": "f6e713384c75ecb3ae3a84adaeb7e4e6a77f81ff3b8c118ad9e48ebea8f786e1"
+    },
+    {
+      "path": "analysis/common.py",
+      "bytes": 10869,
+      "sha256": "9e4f959a73f1ee0f5cd364b0897633cfd322b4fece69330e29a9a03c52b0d657"
+    },
+    {
+      "path": "analysis/population/analyze_population.py",
+      "bytes": 13864,
+      "sha256": "b144b38534ad01454f05db688806905a4eb2b44eb614f713fb9d80f9a6c2fccc"
+    },
+    {
+      "path": "analysis/quests/analyze_quests_economy.py",
+      "bytes": 14332,
+      "sha256": "a9ff25cb9678393c434602fdc870442269e65cc2cfa529b5b49c0a8b762ab3e0"
+    },
+    {
+      "path": "analysis/run_analysis.py",
+      "bytes": 7701,
+      "sha256": "1f3f432526b208e02c38c4b98ce1982842b4d9a624a820bef53c9a7bb998d140"
+    },
+    {
+      "path": "analysis/spatial/analyze_spatial.py",
+      "bytes": 31906,
+      "sha256": "f933899d79d07b194702a6c31a22d2083a2917a25af28471e29c184d87944756"
+    },
+    {
+      "path": "analysis/verification_builder.py",
+      "bytes": 46861,
+      "sha256": "f9bdb536bd4a7376f11b8b6c0f7285f01be36eaccb9d7d105558e295ca4bc310"
+    },
+    {
+      "path": "config/classification_overrides.json",
+      "bytes": 1038,
+      "sha256": "3a148e149df130618fb576aaa8135aa41b930050c3609e434bdbb8b8a3ede4d8"
+    },
+    {
+      "path": "config/world-archaeologist.example.json",
+      "bytes": 384,
+      "sha256": "ab255753287afed713ff29506fc3ca2c00beda96453d2725f089adcb6d7889f1"
+    },
+    {
+      "path": "data/archaeologist.duckdb",
+      "bytes": 202125312,
+      "sha256": "1333649e9903bb487f51610252333be561c4d056aa2d082b5344caf7a9d03dd8"
+    },
+    {
+      "path": "data/manifests/provenance_free-cc.json",
+      "bytes": 14708,
+      "sha256": "fc80bc5522461e0c55a6aaee0e374450eebf0b69999df5d7f3841d81dd8b1b22"
+    },
+    {
+      "path": "data/manifests/provenance_official-dlc.json",
+      "bytes": 14407,
+      "sha256": "425666b4e938761032c6eb5ecf7684db8f5ec9510db34f4563cc230b83b05bbe"
+    },
+    {
+      "path": "data/manifests/provenance_vanilla.json",
+      "bytes": 14309,
+      "sha256": "c61413d9ecede160de13348cb45e7d8f61356c1f5bcd3800c053c7448671a2d4"
+    },
+    {
+      "path": "data/parquet/archive_files/_resourcepack_bsa.parquet",
+      "bytes": 41724,
+      "sha256": "c3e9a352569da82d57b902b80aef76296570fc2136e61e493733e23ea391cc2f"
+    },
+    {
+      "path": "data/parquet/archive_files/ccbgssse001_fish_bsa.parquet",
+      "bytes": 54711,
+      "sha256": "782f06f43fd3c1eb2f1e7baaa77cbfb118d5d3b6229f1a243834baa902ec0af2"
+    },
+    {
+      "path": "data/parquet/archive_files/ccbgssse025_advdsgs_bsa.parquet",
+      "bytes": 54168,
+      "sha256": "60e269bf63fb14d77e61966912b38ad0cb9df9cd7008084f177f63306043c466"
+    },
+    {
+      "path": "data/parquet/archive_files/ccbgssse037_curios_bsa.parquet",
+      "bytes": 20519,
+      "sha256": "ad41d54ebe1088df1c723909b9ef12a9a8711705c9f7360c57ce1b21d56cdc8a"
+    },
+    {
+      "path": "data/parquet/archive_files/ccqdrsse001_survivalmode_bsa.parquet",
+      "bytes": 6535,
+      "sha256": "116abe0f47c3f29dafeb1183858537fe18e22960a91d1406c589314565285f05"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___animations_bsa.parquet",
+      "bytes": 217050,
+      "sha256": "4bebf26fd5045637cc5bd066b0ef55aeec2f93ef9041ef9fab44cd1e9769a524"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___interface_bsa.parquet",
+      "bytes": 23256,
+      "sha256": "4f8c6b9a7d494cc706608bc31d663d6d4294da38a9b381ea27750182275387d2"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___meshes0_bsa.parquet",
+      "bytes": 1681495,
+      "sha256": "9e195440c02ca90b1807b0b64d09eeb26766cbbb30b7c78d74893e1e12fceb36"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___meshes1_bsa.parquet",
+      "bytes": 440054,
+      "sha256": "0dd028155ffe4c75c8238d44c4a5a935eb2c561bb9cdaa1285f252c7beafd724"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___misc_bsa.parquet",
+      "bytes": 425545,
+      "sha256": "2c33dfbca6afea09993bcf3c01916607d4825048f3adf4f9a84b99a8366d2b78"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___shaders_bsa.parquet",
+      "bytes": 2157,
+      "sha256": "f8743ff025de9f95bdb2acd33b01fecc07c43d87c0b9fb8e6ed3e803f623f7b9"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___sounds_bsa.parquet",
+      "bytes": 145578,
+      "sha256": "4616a0f2db771d77be52296b7595f5636c879551fbf7fccd7b81418855a3d94e"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures0_bsa.parquet",
+      "bytes": 302890,
+      "sha256": "f0fcaf9ab0eec1cd57694b5b606480cdf28012cdd1d0b2a475864fc446037927"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures1_bsa.parquet",
+      "bytes": 77437,
+      "sha256": "dda4823b343229618df225d6fbbda2e0450625445249b07ae8422f2c5d3950cf"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures2_bsa.parquet",
+      "bytes": 88902,
+      "sha256": "ad0ff461f0d2575251ac19de73adef55be123270d6eb8b325f62d0357926a24f"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures3_bsa.parquet",
+      "bytes": 152431,
+      "sha256": "75112ea4759f3dc77ea5e6d3154c9c1d53057f19687412bc319860297ce83a32"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures4_bsa.parquet",
+      "bytes": 103136,
+      "sha256": "ef688c9a8548845f5fa29ef11a9968aad236c5abff05b87b3982a5bfdd488438"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures5_bsa.parquet",
+      "bytes": 247174,
+      "sha256": "ad51c2dcc108cd95dc71072cba5c96a63ea1e72339f9002a9e8c97a94a8a7112"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures6_bsa.parquet",
+      "bytes": 369748,
+      "sha256": "1716a9f18bae2aba131a513b452392d21254701f18706df2dd571c331a6957c5"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures7_bsa.parquet",
+      "bytes": 390293,
+      "sha256": "13fe877f5a70241f955bbbc272a77254cc2904f69632eb8b4f957e87e928509b"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___textures8_bsa.parquet",
+      "bytes": 21405,
+      "sha256": "e047b62f722b16eb2611c8207dcc5f8c267eecba79215f3848ea256a9f11b5a5"
+    },
+    {
+      "path": "data/parquet/archive_files/skyrim___voices_en0_bsa.parquet",
+      "bytes": 1518343,
+      "sha256": "5e0df4ca7971ad6cb1f832b3510be1b85fa64e5cd645c3f187ace05cfc82084d"
+    },
+    {
+      "path": "data/parquet/archives/_resourcepack_bsa.parquet",
+      "bytes": 1143,
+      "sha256": "524f4f314921268576839e2c4c09e82528b5da0241d3eaf555efb1ece1d5414b"
+    },
+    {
+      "path": "data/parquet/archives/ccbgssse001_fish_bsa.parquet",
+      "bytes": 1125,
+      "sha256": "692b80d5c2faf3b066c228b5703efd8dde6fe38ee7649b625d43cc12af7aad5e"
+    },
+    {
+      "path": "data/parquet/archives/ccbgssse025_advdsgs_bsa.parquet",
+      "bytes": 1152,
+      "sha256": "f8193623e9853f9eb4fe69f922f34ba0282c8491d981d4e29cbda545fbd2d03d"
+    },
+    {
+      "path": "data/parquet/archives/ccbgssse037_curios_bsa.parquet",
+      "bytes": 1143,
+      "sha256": "9abcf15f22fd3aa3f0e441e204d0f91c736af892725c0300b46d5a1fd15061ed"
+    },
+    {
+      "path": "data/parquet/archives/ccqdrsse001_survivalmode_bsa.parquet",
+      "bytes": 1197,
+      "sha256": "be5e84a06aa890436bf38cbf6af271df74e39bf7368cfc33797d62805bab3861"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___animations_bsa.parquet",
+      "bytes": 1224,
+      "sha256": "a72978993a81d0adffaf2b51242e3d5ede566c650c1307da07149233d46ed655"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___interface_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "af05428c93dd2d8bfdcfdc60b5b2d31740fe0b4977037c1dabb25bb688f16459"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___meshes0_bsa.parquet",
+      "bytes": 1197,
+      "sha256": "a265838a913a9e384b7cfb036c78395c10bbe0fdecab425aa10c4cd821e190f5"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___meshes1_bsa.parquet",
+      "bytes": 1197,
+      "sha256": "86ad1cbd26e9d3f9e2a71cc9f89f62032525f5aeaa52d39e30bcd7b6bc0b037d"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___misc_bsa.parquet",
+      "bytes": 1170,
+      "sha256": "cbb987dfe723811ead1af54f99b19c025df51da785d4dc22f56b068b461f0413"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___shaders_bsa.parquet",
+      "bytes": 1197,
+      "sha256": "0f8d0c9821d738a4e43a5da223c93cab934891d0d095bd8db39ddefb65569771"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___sounds_bsa.parquet",
+      "bytes": 1188,
+      "sha256": "5f73073b31b5eedaf3fb20c58a038ce970d9cc3df7b7436f80f4ce8e5dab5e81"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures0_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "77cfe06fde638913eb93a2a4e0052bd7f1abc00a23db553aaaaced621f3731a2"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures1_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "99371dbf422bfda42c339a8ef9f88147630074572e680403f498bbdd0287fd6c"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures2_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "3b32fb6d05a9ee02f290bf56c44fd9dda56ad9ba71b373685568e98794fc9540"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures3_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "d5b02a1934a3604fbc0c673bdaf2ade874d8c5fbb9e7138c34b7e6abb789ff47"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures4_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "c6f3145a3a865e34c47bedd536b79c72a9a5aa1f12e3523c13538bc35d40f8f4"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures5_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "bc3bdb6c338db64adbd9f380aecbd968d64661139bfa55e5ef77ccda34b5a501"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures6_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "e7261be6ebce486fadc018372cf2d35f881f4f0c08d3383bb9134ca1642a5c5e"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures7_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "98d4c052ea3158f306a07f4a592a6aecf7239abcd6276a45f4062f39bdcc9a40"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___textures8_bsa.parquet",
+      "bytes": 1215,
+      "sha256": "28acaa031b1924fa97ae31abc28295e7514d22ec97bc04605a9e24be6bb799da"
+    },
+    {
+      "path": "data/parquet/archives/skyrim___voices_en0_bsa.parquet",
+      "bytes": 1224,
+      "sha256": "7ab0104ec0f039ece2f61f476d9072ee8379c7c959f2814770be55c245b9d7df"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/_resourcepack_bsa.parquet",
+      "bytes": 12219,
+      "sha256": "6a82ea4c24ca520d75a23b574ea142859f1dbaba1969b458dd00c765cbcd1b59"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/_resourcepack_esl.parquet",
+      "bytes": 8317,
+      "sha256": "0208e92f69206cd71e56378e94256673a825cce6a3d254c2613314b79f19cd7b"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse001_fish_bsa.parquet",
+      "bytes": 24144,
+      "sha256": "94d974a26d3ad2bdbb03d24425cd7e1b2de61d2d4a6d5f43d465fb2d4b39f3ac"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse001_fish_esm.parquet",
+      "bytes": 10803,
+      "sha256": "464e2304cd5bfa6385693279b134d09b1af361d4e4fddd4cef5031f3880e31cf"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse025_advdsgs_bsa.parquet",
+      "bytes": 32126,
+      "sha256": "22ee4a1155821a9537869eb08aac9b91622fd88cbc69b45ba8f9fb6e1b442052"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 7533,
+      "sha256": "2f1ebb607f80e73ea8a9b7755890429f3e64c3a460b67021dbaef1b2d7708aff"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse037_curios_bsa.parquet",
+      "bytes": 5815,
+      "sha256": "92641a163d565cdb1d834b2745e5468fe88adc0933cf3c47a088d50f820c6fbf"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccbgssse037_curios_esl.parquet",
+      "bytes": 3522,
+      "sha256": "b66acbbae70de099f4e27da78856b071d3840b0d4fdf36b22d4bc0b59183fdd8"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccqdrsse001_survivalmode_bsa.parquet",
+      "bytes": 2166,
+      "sha256": "d44e273aa106610b0bdb2471fecf8dea8fc62fadcbdabfff3c1ec178149128dd"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 4432,
+      "sha256": "891e8099ad3d11c626bb2800f86be4055d6f54f92f05f04f317232f02a9f5a42"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/dawnguard_esm.parquet",
+      "bytes": 40282,
+      "sha256": "c6d3f22db696436146841657e67e915cf78885f345ca84d2679a8009f8c90a07"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/dragonborn_esm.parquet",
+      "bytes": 59446,
+      "sha256": "c8f96ce8c0bd1e6134156e7331f95ee0f1069f191fa6f1141a03d3c7d3999a80"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/hearthfires_esm.parquet",
+      "bytes": 17259,
+      "sha256": "78af8dfec76143943a5993e31dc6fb3654272b4908f466cdbe7914b0bd64f70e"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/skyrim___animations_bsa.parquet",
+      "bytes": 5973,
+      "sha256": "701a2f0e8b62c39708fcac1db6876fd0a34464e2983f5b38fad4d38eb185cf42"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/skyrim___meshes0_bsa.parquet",
+      "bytes": 1806453,
+      "sha256": "84fde7b7a9b4073c7eb53ea0da7f81670fb3e0e207f53b34a5219b84341d28f6"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/skyrim___meshes1_bsa.parquet",
+      "bytes": 184593,
+      "sha256": "f57647a6489ea4eb15879ba6f6f1461d401478019ee043194760967d832a3e8f"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/skyrim_esm.parquet",
+      "bytes": 364504,
+      "sha256": "af91bcc9594840c266ee6984b77e79799d4ca4fffa410c8fc65f684fea2e003b"
+    },
+    {
+      "path": "data/parquet/asset_dependencies/update_esm.parquet",
+      "bytes": 15041,
+      "sha256": "177f3bd6fa5fa4b09c744083092a745910a2e372ea58e9ab9ae1b1e737599eaa"
+    },
+    {
+      "path": "data/parquet/base_objects/_resourcepack_esl.parquet",
+      "bytes": 21893,
+      "sha256": "c95a1d57102bc6d5236d655e983b69c7ee743ae83f58cc963f994439d8ff27dc"
+    },
+    {
+      "path": "data/parquet/base_objects/ccbgssse001_fish_esm.parquet",
+      "bytes": 30916,
+      "sha256": "710e39058ac426f238c0e7b59a38a5745628d281753e184ed76c948d5757183d"
+    },
+    {
+      "path": "data/parquet/base_objects/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 21887,
+      "sha256": "efc842030335037e0c76940f3e031ae9276bd96df93f8cee49188e6b0ff05faa"
+    },
+    {
+      "path": "data/parquet/base_objects/ccbgssse037_curios_esl.parquet",
+      "bytes": 9556,
+      "sha256": "9522b083e5440ecfb0af2fe83763bfbb57878218800e8c5a3deb751b6dc53999"
+    },
+    {
+      "path": "data/parquet/base_objects/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 15340,
+      "sha256": "fd9a14dd4ccb4c9341886830ce951d907bdbf49cdcf24d81b71dd3585f22e813"
+    },
+    {
+      "path": "data/parquet/base_objects/dawnguard_esm.parquet",
+      "bytes": 117429,
+      "sha256": "4a337130ea67ac4e7b9f8cce73cd3b5017e2130ad81254469451661f1c4daccc"
+    },
+    {
+      "path": "data/parquet/base_objects/dragonborn_esm.parquet",
+      "bytes": 166274,
+      "sha256": "bc1afb8e15380c9cdec322ef0c2c01e5cac505cd6d813d930213b94ad7f7b89b"
+    },
+    {
+      "path": "data/parquet/base_objects/hearthfires_esm.parquet",
+      "bytes": 51373,
+      "sha256": "f5e1e3c111562e941f051434b34e4644e6275601ed0fc4af0c300c1804f172f0"
+    },
+    {
+      "path": "data/parquet/base_objects/skyrim_esm.parquet",
+      "bytes": 1001588,
+      "sha256": "8bb05670ca1ed63a85b79575322eb8f8b52be1e7ea3e2e7cfa6c6947f94f3b0e"
+    },
+    {
+      "path": "data/parquet/base_objects/update_esm.parquet",
+      "bytes": 47316,
+      "sha256": "42da5c110578dd7a1277bfff51d736a2919865926e8e18aa1549582210f3faab"
+    },
+    {
+      "path": "data/parquet/cells/ccbgssse001_fish_esm.parquet",
+      "bytes": 22294,
+      "sha256": "4410821d9e97457b781e5731aa63aded6c90a8e7bff04f5409e9195b6632290f"
+    },
+    {
+      "path": "data/parquet/cells/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 7618,
+      "sha256": "ff8748ba7d40af7daa03b269f3d5827cc6a7ca4d65cfb1b530fb0f084275614f"
+    },
+    {
+      "path": "data/parquet/cells/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 6006,
+      "sha256": "d6f9e5207d952ee2325a62087634c21271a12e3d392431ffdbd21864389489d7"
+    },
+    {
+      "path": "data/parquet/cells/dawnguard_esm.parquet",
+      "bytes": 135041,
+      "sha256": "e80f29544ff27e0b9ea1ce3b2c466cb2f806f31831583e3961510d82e8864500"
+    },
+    {
+      "path": "data/parquet/cells/dragonborn_esm.parquet",
+      "bytes": 444148,
+      "sha256": "aa9097d5d5214727480ad18d9adcfc25fe8473581e3ff2c67bdf8f571e93ba8b"
+    },
+    {
+      "path": "data/parquet/cells/hearthfires_esm.parquet",
+      "bytes": 15233,
+      "sha256": "7b4511e86563be149c388f8f517bd6f74f1ab52ba556e90cece8aa30b45032b1"
+    },
+    {
+      "path": "data/parquet/cells/skyrim_esm.parquet",
+      "bytes": 227838,
+      "sha256": "0a78ad59f0341f2f6324832a1b888a89da3c4534fc895921e72d7f5fe89aed74"
+    },
+    {
+      "path": "data/parquet/cells/update_esm.parquet",
+      "bytes": 49257,
+      "sha256": "56cf3da4f509e45f208233eaf2d9ad7f9e531b97611410b197d9df1efdf57897"
+    },
+    {
+      "path": "data/parquet/factions/ccbgssse001_fish_esm.parquet",
+      "bytes": 3077,
+      "sha256": "8615a1c7596e3d683c28461c0679508297af1888115054230a6a612d5c8ac2a9"
+    },
+    {
+      "path": "data/parquet/factions/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 2889,
+      "sha256": "c1416ed4a30924f37d8b15c2c2a5735c5fda26254adbb1e7226382ce1e586c8f"
+    },
+    {
+      "path": "data/parquet/factions/dawnguard_esm.parquet",
+      "bytes": 4664,
+      "sha256": "3b9475ab06cc8a232fe9acecb34ca95102abdedde967b348c867d3d0d16bc38b"
+    },
+    {
+      "path": "data/parquet/factions/dragonborn_esm.parquet",
+      "bytes": 5311,
+      "sha256": "bc608fcd625389c53b7bdb13aae9c7b902ea0123f5951d8cba668fac258afd8d"
+    },
+    {
+      "path": "data/parquet/factions/hearthfires_esm.parquet",
+      "bytes": 5160,
+      "sha256": "60d8e732c9c3238ef4d741258884894fb5d2140cd80386284cc5717561247cd8"
+    },
+    {
+      "path": "data/parquet/factions/skyrim_esm.parquet",
+      "bytes": 27194,
+      "sha256": "ec626b854bd597e726eb59984e11ccb60fe0c600b38156cd95448bd7b4b3dccd"
+    },
+    {
+      "path": "data/parquet/factions/update_esm.parquet",
+      "bytes": 2604,
+      "sha256": "9d4a2ab2b9d79e86f23186aca73223ef7fc3193061d480ed34777bc678acceb0"
+    },
+    {
+      "path": "data/parquet/instances/ccbgssse001_fish_esm.parquet",
+      "bytes": 167453,
+      "sha256": "84dd7113146fdbcc56117d60114d9cb6712f5c3b3eabb144f22d2f9caadf3b38"
+    },
+    {
+      "path": "data/parquet/instances/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 108031,
+      "sha256": "5d0cb23907827869765e6ff87dc90167815d9e25d80f4f38883e588b2d391157"
+    },
+    {
+      "path": "data/parquet/instances/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 5931,
+      "sha256": "c11df2cb8b8375ff35a056b57db76dd07b9b64ef3f3eb76bb71060f8fdcd08cd"
+    },
+    {
+      "path": "data/parquet/instances/dawnguard_esm.parquet",
+      "bytes": 2907221,
+      "sha256": "7b2b9f530ffd217d4d1dedac25ca1c69f3ee8d1500cd564186d19e9c5bd53cda"
+    },
+    {
+      "path": "data/parquet/instances/dragonborn_esm.parquet",
+      "bytes": 3534310,
+      "sha256": "94fd7a4523d0cdc078dd52b0429abea1afd8d66b4f0905a3c883c6d5b24042b9"
+    },
+    {
+      "path": "data/parquet/instances/hearthfires_esm.parquet",
+      "bytes": 415242,
+      "sha256": "e84a60068b7ed32f821426e7f5080a28969bcacaaf314a54c128ee703284019e"
+    },
+    {
+      "path": "data/parquet/instances/skyrim_esm.parquet",
+      "bytes": 31178959,
+      "sha256": "09977a50c0fa917bd1a2a2978d01f78349181e699f4abfb5804d11a28ab45c0e"
+    },
+    {
+      "path": "data/parquet/instances/update_esm.parquet",
+      "bytes": 440951,
+      "sha256": "961ccf6b99791dc49c95a436508e143eaba5386537a185a8647260aab040092a"
+    },
+    {
+      "path": "data/parquet/lights/ccbgssse001_fish_esm.parquet",
+      "bytes": 4566,
+      "sha256": "5c1da70366a3af5b09a72437e71a2b3a046524783f123154f5e78cbe0e1d6776"
+    },
+    {
+      "path": "data/parquet/lights/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 4514,
+      "sha256": "0414bcdeeff15a5cd9b4308cfe360a0c0cfbbd2cf463253bfb961553d1e783f3"
+    },
+    {
+      "path": "data/parquet/lights/ccbgssse037_curios_esl.parquet",
+      "bytes": 4189,
+      "sha256": "9cb89e4a6546dbdc5dc2bf477240beb368d24d5209fa2fcb4d4cfc37016354b1"
+    },
+    {
+      "path": "data/parquet/lights/dawnguard_esm.parquet",
+      "bytes": 6089,
+      "sha256": "3a4642ae335867816e82cbc146015aa73855bb8eef96e0f03fdad4a3718d0411"
+    },
+    {
+      "path": "data/parquet/lights/dragonborn_esm.parquet",
+      "bytes": 6004,
+      "sha256": "0dfc8f18c6897648cd955139557b5b9dee693a4fefc37ff3a2670b43e83ec2fc"
+    },
+    {
+      "path": "data/parquet/lights/hearthfires_esm.parquet",
+      "bytes": 3995,
+      "sha256": "dc8848f3feb9f78d81830aa3be4b40b5822aca6b647e294fcd14d82282ae18a3"
+    },
+    {
+      "path": "data/parquet/lights/skyrim_esm.parquet",
+      "bytes": 22155,
+      "sha256": "56f6fc9d8aa0c8d3e0ced73a98414e96fadedc199d124bc0fbd9d00a59e65082"
+    },
+    {
+      "path": "data/parquet/locations/ccbgssse001_fish_esm.parquet",
+      "bytes": 4316,
+      "sha256": "3a3437d282a89e305df104108e5922a168e0557cd3d2090c5a444c2fe5475dea"
+    },
+    {
+      "path": "data/parquet/locations/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 2957,
+      "sha256": "6875f5a66c4e68b63ab301dd69fab578c562dd83a056e8434574789dc47d9f06"
+    },
+    {
+      "path": "data/parquet/locations/dawnguard_esm.parquet",
+      "bytes": 6639,
+      "sha256": "7927bc2f0968e9b3223e874f79ae72e6926db85c37abfe08a162260733658a15"
+    },
+    {
+      "path": "data/parquet/locations/dragonborn_esm.parquet",
+      "bytes": 6792,
+      "sha256": "b5ee02510b78b92d1afaa3cf9f060d3125ecb1120fb8ab8fed24028d81b94886"
+    },
+    {
+      "path": "data/parquet/locations/hearthfires_esm.parquet",
+      "bytes": 4648,
+      "sha256": "edb46835dcad443102dfd48f627f397ae5dc6ab9f6901c6143f866dd4dc11deb"
+    },
+    {
+      "path": "data/parquet/locations/skyrim_esm.parquet",
+      "bytes": 26145,
+      "sha256": "835d7dcc9e96300de990e6d043fc7326632d12d6019a2388d3da8834a087a697"
+    },
+    {
+      "path": "data/parquet/locations/update_esm.parquet",
+      "bytes": 4025,
+      "sha256": "38b92600d0798f1fc9250c3e5050c4ec49289bfa481985c69c4f58a37df13e15"
+    },
+    {
+      "path": "data/parquet/meshes/_resourcepack_bsa.parquet",
+      "bytes": 27367,
+      "sha256": "3ade841a9861711977bf349de0432c47d0574bf2f1f7b705040d64867bd3513b"
+    },
+    {
+      "path": "data/parquet/meshes/ccbgssse001_fish_bsa.parquet",
+      "bytes": 36734,
+      "sha256": "88cc7b6fc2e6953f843d8c258d97fd009b1617325837f9d8d95632161536f9ca"
+    },
+    {
+      "path": "data/parquet/meshes/ccbgssse025_advdsgs_bsa.parquet",
+      "bytes": 40603,
+      "sha256": "52a2f7946b06b0c2ec221d1e1fc988d570cd0d8e3a198f434a215b00c018dff3"
+    },
+    {
+      "path": "data/parquet/meshes/ccbgssse037_curios_bsa.parquet",
+      "bytes": 15856,
+      "sha256": "576865092ea707266ce231da3c36d636e45518f128ea6e2f9299bc2f246a555f"
+    },
+    {
+      "path": "data/parquet/meshes/ccqdrsse001_survivalmode_bsa.parquet",
+      "bytes": 6681,
+      "sha256": "7235bc3d437dfb01b45b04d1e1cd34926ca92ed06373c5d7ea7d8fa909782c0f"
+    },
+    {
+      "path": "data/parquet/meshes/skyrim___animations_bsa.parquet",
+      "bytes": 12754,
+      "sha256": "6ad499347e355ea110948e2159ab3a3d9422fb0a04e5394f4660b3ca1f1d4ebb"
+    },
+    {
+      "path": "data/parquet/meshes/skyrim___meshes0_bsa.parquet",
+      "bytes": 2302436,
+      "sha256": "f4a381990366fe5aa813b534a35f201defa35df8acd4e348e24b5a5f64f94f13"
+    },
+    {
+      "path": "data/parquet/meshes/skyrim___meshes1_bsa.parquet",
+      "bytes": 400143,
+      "sha256": "75b6a923ddd9719c0ce643654d1ff0f7f3f4016fb0129fd3de421e11db17c9e7"
+    },
+    {
+      "path": "data/parquet/navmeshes/ccbgssse001_fish_esm.parquet",
+      "bytes": 4163,
+      "sha256": "14365e6a378bee10afb1d32597e6fca59f9d5ede6039ba1264d23ac7bdbec91a"
+    },
+    {
+      "path": "data/parquet/navmeshes/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 4499,
+      "sha256": "631593bd5820e1bc6b66bf86fab976c1c953b42515b38cbb65801761daf5200d"
+    },
+    {
+      "path": "data/parquet/navmeshes/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 4407,
+      "sha256": "c63499a044e8015c2577d4dec3d0efd11a2cffc26f94109e6e8416dd405f628c"
+    },
+    {
+      "path": "data/parquet/navmeshes/dawnguard_esm.parquet",
+      "bytes": 131931,
+      "sha256": "286ca0f99e0bb58ac5e4993c762e6db7ccb8013c3d7ca72cb12cc512992cac68"
+    },
+    {
+      "path": "data/parquet/navmeshes/dragonborn_esm.parquet",
+      "bytes": 122765,
+      "sha256": "5a2588e2fa594b2a4475c006adde04d451717ca3a368b39f97f2bf702676ea3a"
+    },
+    {
+      "path": "data/parquet/navmeshes/hearthfires_esm.parquet",
+      "bytes": 13289,
+      "sha256": "ddd6cd1c8a66cc589e0560857a7d965bf7d530a9bd9e972bc90a1c3e3c9bdafe"
+    },
+    {
+      "path": "data/parquet/navmeshes/skyrim_esm.parquet",
+      "bytes": 1077436,
+      "sha256": "ad5393b35da356a686d50dd44a6b9862a46ac49cf0fb6b48018f43b044c08c32"
+    },
+    {
+      "path": "data/parquet/navmeshes/update_esm.parquet",
+      "bytes": 24489,
+      "sha256": "56eb26f5a699a7ed4ab37c7ed1a5e4517f4e6fe5e2d427fd488fc143cfe3f764"
+    },
+    {
+      "path": "data/parquet/npc_definitions/ccbgssse001_fish_esm.parquet",
+      "bytes": 9015,
+      "sha256": "797febacb2ebef31d905961b95712e5764534cac1d44a27283eca1f316cb56da"
+    },
+    {
+      "path": "data/parquet/npc_definitions/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 11696,
+      "sha256": "9be384c5c9da7bf5ec01ad15c6c1ec7bc1256c70623badc7d2cb0db0b20b87eb"
+    },
+    {
+      "path": "data/parquet/npc_definitions/dawnguard_esm.parquet",
+      "bytes": 41419,
+      "sha256": "536c273e2817132baceeca8b69b7a5294fa2ce930ab1c0326d45863b18e26bf4"
+    },
+    {
+      "path": "data/parquet/npc_definitions/dragonborn_esm.parquet",
+      "bytes": 43402,
+      "sha256": "88579e66acefd2d4630d2ad9be767a719a81dde8037ad785dcef95d79f0c7f67"
+    },
+    {
+      "path": "data/parquet/npc_definitions/hearthfires_esm.parquet",
+      "bytes": 9828,
+      "sha256": "fe1a9053a3045d16338709463b347902eafcb74641fa17c449e398f120e477e6"
+    },
+    {
+      "path": "data/parquet/npc_definitions/skyrim_esm.parquet",
+      "bytes": 238233,
+      "sha256": "8e985a656eeb6f48b25ec462e8c7ef7f1c3a4db050aa84f27a90974c5e79288f"
+    },
+    {
+      "path": "data/parquet/npc_definitions/update_esm.parquet",
+      "bytes": 8478,
+      "sha256": "2c31487d07079042755e956b6d30044c942a8decd3d5ec1359ad6a73936b727f"
+    },
+    {
+      "path": "data/parquet/npc_factions/ccbgssse001_fish_esm.parquet",
+      "bytes": 2069,
+      "sha256": "51906ee359c456617074fe67ed21e98bd165652cd98c8393997230c2b8a1cc04"
+    },
+    {
+      "path": "data/parquet/npc_factions/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 2341,
+      "sha256": "2724e992345783fe30ab00c39f24606dda86783ec16549dceee07d59dde8ac08"
+    },
+    {
+      "path": "data/parquet/npc_factions/dawnguard_esm.parquet",
+      "bytes": 9185,
+      "sha256": "b3ade7f0e2528e1daf8e0814764c3cd58f2d3568ada1b4b148e89466f55333ba"
+    },
+    {
+      "path": "data/parquet/npc_factions/dragonborn_esm.parquet",
+      "bytes": 11005,
+      "sha256": "3030324b5cc8af51abcf4aa2bddc169bec6c6be8ae364fa58b31f888504679e0"
+    },
+    {
+      "path": "data/parquet/npc_factions/hearthfires_esm.parquet",
+      "bytes": 2877,
+      "sha256": "a37a11b46e378f4af72e038621b1f831b004b5fc9f1f4545e3a0233ecac6d02f"
+    },
+    {
+      "path": "data/parquet/npc_factions/skyrim_esm.parquet",
+      "bytes": 78140,
+      "sha256": "968fea715c835d3034e1c54a72807b345409e87c5c54bcea72a9f56de83ec836"
+    },
+    {
+      "path": "data/parquet/npc_factions/update_esm.parquet",
+      "bytes": 2033,
+      "sha256": "93b4d4b35a3ff2fd48cdbc6adb0e43b1f1d7c87655be69a4c09ea80da05cee9f"
+    },
+    {
+      "path": "data/parquet/npc_package_links/ccbgssse001_fish_esm.parquet",
+      "bytes": 1680,
+      "sha256": "c86f93d71cfd4aa3d68ee8515b4d79965d26db4657b7cd8b76d596bff08062dd"
+    },
+    {
+      "path": "data/parquet/npc_package_links/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 1520,
+      "sha256": "383c262eafaf93b07b2c624d8e063fbbd2eea27af43d8532a145bfacca82f693"
+    },
+    {
+      "path": "data/parquet/npc_package_links/dawnguard_esm.parquet",
+      "bytes": 5584,
+      "sha256": "97c6c71480786806bfc7bd4a10f5799e482c11063d7e6a252da40c0c0376c9f5"
+    },
+    {
+      "path": "data/parquet/npc_package_links/dragonborn_esm.parquet",
+      "bytes": 6262,
+      "sha256": "1e349e38bfd2b71f5ab2dae9b9c6c6b3d8b87dbf862923c710e887df4462413a"
+    },
+    {
+      "path": "data/parquet/npc_package_links/hearthfires_esm.parquet",
+      "bytes": 3235,
+      "sha256": "947b352f797456ad202a9b016bb7e962340d1d5e891c85f9f01a852902ec9d2b"
+    },
+    {
+      "path": "data/parquet/npc_package_links/skyrim_esm.parquet",
+      "bytes": 46307,
+      "sha256": "98edc3bdb9b09132552df80f6f385083463933aadae7ac9a98184b17ac501de3"
+    },
+    {
+      "path": "data/parquet/npc_package_links/update_esm.parquet",
+      "bytes": 1666,
+      "sha256": "752d86b4d0c2967e039de712754b5a3059d08112dac271e9917b684ef793038f"
+    },
+    {
+      "path": "data/parquet/npc_packages/ccbgssse001_fish_esm.parquet",
+      "bytes": 6652,
+      "sha256": "403c29d40e2d9d4d29ac58a6b72344fb7bf0719effeea4d9236ce655ded867ac"
+    },
+    {
+      "path": "data/parquet/npc_packages/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 4485,
+      "sha256": "bab88cf46bf66bb934790a747023a9bcd7c36a7b5abb289f0eb0fcb6e37d271e"
+    },
+    {
+      "path": "data/parquet/npc_packages/dawnguard_esm.parquet",
+      "bytes": 23778,
+      "sha256": "96003fd62ede2c31fc6025320937ab1db5bd7c01f70c3c3e852d97ddc688ba09"
+    },
+    {
+      "path": "data/parquet/npc_packages/dragonborn_esm.parquet",
+      "bytes": 24948,
+      "sha256": "6c48d598b001dd769f000fb0d3bac4344ed2a18572d7278539e1cfb44200e1e3"
+    },
+    {
+      "path": "data/parquet/npc_packages/hearthfires_esm.parquet",
+      "bytes": 11561,
+      "sha256": "ad20ddd4876ef463c3142106b6068801c89c2a697b34a96b73900289ad83c42d"
+    },
+    {
+      "path": "data/parquet/npc_packages/skyrim_esm.parquet",
+      "bytes": 190673,
+      "sha256": "b5255087e80606927e27f5b17f89104214bf35cb4e41859f72b18f474cd4b841"
+    },
+    {
+      "path": "data/parquet/npc_packages/update_esm.parquet",
+      "bytes": 4904,
+      "sha256": "6f92083a6a750439b77ac03bda77119f82cfef064476c394d7ef5cf48c59e2f3"
+    },
+    {
+      "path": "data/parquet/npc_relationships/dawnguard_esm.parquet",
+      "bytes": 2210,
+      "sha256": "d885e01c093d7139224365d98c38fcdd8bee780190cac412ab458cafbb238c9e"
+    },
+    {
+      "path": "data/parquet/npc_relationships/dragonborn_esm.parquet",
+      "bytes": 3455,
+      "sha256": "126fbbfd920821b1ca069eb3fd430b3f977337e9f4e665225ebf4ed10c68a127"
+    },
+    {
+      "path": "data/parquet/npc_relationships/hearthfires_esm.parquet",
+      "bytes": 2522,
+      "sha256": "e03eb3f6354075320fcd80255fc6db534128d0dc97b2bb5ee8862e1ba758fb42"
+    },
+    {
+      "path": "data/parquet/npc_relationships/skyrim_esm.parquet",
+      "bytes": 21182,
+      "sha256": "12b74e901cbdfcd0bd649a9e22245c6f10779e4672c57604f412ae62b3eae400"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/ccbgssse001_fish_esm.parquet",
+      "bytes": 3543,
+      "sha256": "15136af3f951307c8c6f82586060446b0b896f3bde1d76d95eeef1db567ee0bc"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 2925,
+      "sha256": "f87eadf89a727e77b3b6e60a5a295ea9e4092984d12e491f6436188c2ce77103"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 1735,
+      "sha256": "66e8d28636c88ce4120911ed9a1048e7afc5e820245a300e9051a87364350ba6"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/dawnguard_esm.parquet",
+      "bytes": 11522,
+      "sha256": "562e2bab9833265439d2d97bcc4a8088c2500780d011bce4afa6de9422aec8d6"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/dragonborn_esm.parquet",
+      "bytes": 10450,
+      "sha256": "558e2c84ec4393d06e95fadd431a82bb95e0a1676bb89219c83eb5ee510f241f"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/hearthfires_esm.parquet",
+      "bytes": 3256,
+      "sha256": "63a89e0894cf7bc6a959469e43c39ed91a9d4938cc8f820df6a886d5cf3d4db6"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/skyrim_esm.parquet",
+      "bytes": 77503,
+      "sha256": "ee4215b8f043b7525513c108a02d9948868b1e17d8e859bd364a42dfa7809253"
+    },
+    {
+      "path": "data/parquet/quest_dependencies/update_esm.parquet",
+      "bytes": 12585,
+      "sha256": "24acd2feea15e6ed911bb56f3988dbc90decf999987ad39688b37b77f10d89db"
+    },
+    {
+      "path": "data/parquet/quest_objectives/ccbgssse001_fish_esm.parquet",
+      "bytes": 2755,
+      "sha256": "26260daec9181c5d225999f7b921564d99d89bb5a2dd2ae81aa57fffc62be9b3"
+    },
+    {
+      "path": "data/parquet/quest_objectives/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 1866,
+      "sha256": "11be32e4d9cf5ebd3c7eb9a4e936ebdfd223151963817eb711427001deefeb58"
+    },
+    {
+      "path": "data/parquet/quest_objectives/dawnguard_esm.parquet",
+      "bytes": 3712,
+      "sha256": "7919d21aa9ba7edd8f5629cb75f4cb1743e4ade280b5b111c875507e183f5faf"
+    },
+    {
+      "path": "data/parquet/quest_objectives/dragonborn_esm.parquet",
+      "bytes": 3427,
+      "sha256": "d2ce633e97ddc2bbec5397209e23f965a685b2168b9810ec2131b6a624ff7c34"
+    },
+    {
+      "path": "data/parquet/quest_objectives/hearthfires_esm.parquet",
+      "bytes": 1673,
+      "sha256": "a05807092be4ae21587733efc01d3cc6b8bd1dafd6e9ae446511927a46a18c37"
+    },
+    {
+      "path": "data/parquet/quest_objectives/skyrim_esm.parquet",
+      "bytes": 13944,
+      "sha256": "fe6deded5308bcb33bc036bc5da9f9c5bd4bfc391ced6a12119466f1789342a9"
+    },
+    {
+      "path": "data/parquet/quest_objectives/update_esm.parquet",
+      "bytes": 3771,
+      "sha256": "849d25c1c264bc04325bd8594e317511a780f6ce678a66a0da47407bb771fdc2"
+    },
+    {
+      "path": "data/parquet/quest_stages/ccbgssse001_fish_esm.parquet",
+      "bytes": 2880,
+      "sha256": "adbc846b9af3486d453b1f1a749a0e201986256916d4a5291353c6cfa12f8da3"
+    },
+    {
+      "path": "data/parquet/quest_stages/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 2375,
+      "sha256": "f01ceb12a473f7b98edddee21d95147b7e4c3e4228f019ca504abb1042c635df"
+    },
+    {
+      "path": "data/parquet/quest_stages/ccbgssse037_curios_esl.parquet",
+      "bytes": 1590,
+      "sha256": "b6c8929fa88736bc2c722cef4dc371ea5743083201e66384c776512fb19f039b"
+    },
+    {
+      "path": "data/parquet/quest_stages/dawnguard_esm.parquet",
+      "bytes": 6566,
+      "sha256": "794879daa74db3ef1c9798f3a02e654db9f717864e61b61ca6e3591e08bf9bf8"
+    },
+    {
+      "path": "data/parquet/quest_stages/dragonborn_esm.parquet",
+      "bytes": 5894,
+      "sha256": "a71ce86f6574ee0746389679e5169f52ea5563c9ee6c09c16fad1f6054264ef9"
+    },
+    {
+      "path": "data/parquet/quest_stages/hearthfires_esm.parquet",
+      "bytes": 2499,
+      "sha256": "74e7d46f02459742734811050344efbe235336b62be5407eb272ab204db6d6e5"
+    },
+    {
+      "path": "data/parquet/quest_stages/skyrim_esm.parquet",
+      "bytes": 28370,
+      "sha256": "33b6f4a463d074d638a9bdcd7a44dd1bcf7501ff9843509170b70e0fccf3222e"
+    },
+    {
+      "path": "data/parquet/quest_stages/update_esm.parquet",
+      "bytes": 5330,
+      "sha256": "ba20d474ff76490d0ea136b1b59b69976212cb1ba084903a2e8bf67243342aac"
+    },
+    {
+      "path": "data/parquet/quests/_resourcepack_esl.parquet",
+      "bytes": 4702,
+      "sha256": "4601392cf16ade6ffcce6a19798a4e069c7b4ba8cb22e04c0c9af07157777a4d"
+    },
+    {
+      "path": "data/parquet/quests/ccbgssse001_fish_esm.parquet",
+      "bytes": 6157,
+      "sha256": "6f375f5244d51ad7c4a4e9e061cb74c04d6629f178273de34a2fa1b46a50af9e"
+    },
+    {
+      "path": "data/parquet/quests/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 5862,
+      "sha256": "5557ce45c9052eb8258f2fd44bae28bc41dd8ffee5113ed87963d8c527bdd9ad"
+    },
+    {
+      "path": "data/parquet/quests/ccbgssse037_curios_esl.parquet",
+      "bytes": 4663,
+      "sha256": "f77044e23eb5ef9cdc5d86422c905cd46c3aaaeaecb962313a35e79afc3ce3b9"
+    },
+    {
+      "path": "data/parquet/quests/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 5163,
+      "sha256": "19b8471688eaa99414e6cc1c22d855458fde029c578f398e1dd138509dcdd0dc"
+    },
+    {
+      "path": "data/parquet/quests/dawnguard_esm.parquet",
+      "bytes": 12948,
+      "sha256": "9853530469a4aff481641f93c3294a13dab5232a62599c6c2beb29161971a9e1"
+    },
+    {
+      "path": "data/parquet/quests/dragonborn_esm.parquet",
+      "bytes": 14241,
+      "sha256": "01747104ef3916d1afb3d6b68fd2bba7e07727b71f39f2f53c55d9d0f6851007"
+    },
+    {
+      "path": "data/parquet/quests/hearthfires_esm.parquet",
+      "bytes": 6683,
+      "sha256": "377faceab81a4c012a65be2e37323a2d199b20876a2124115b91e04cb35986e9"
+    },
+    {
+      "path": "data/parquet/quests/skyrim_esm.parquet",
+      "bytes": 68730,
+      "sha256": "75422424bdb74622e92d24b0e3eff585aff3cf774f752b07ac4c9e73bc25d13e"
+    },
+    {
+      "path": "data/parquet/quests/update_esm.parquet",
+      "bytes": 8436,
+      "sha256": "3a0b6a9f511e59fd1de336dac11f2822511d9ac2d5af883fea3cc86bac64a659"
+    },
+    {
+      "path": "data/parquet/recipes/ccbgssse001_fish_esm.parquet",
+      "bytes": 8500,
+      "sha256": "d2e3a15f6f98f80b523312c7d51565a7f3428e22024df312bfd78a6b23c031d1"
+    },
+    {
+      "path": "data/parquet/recipes/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 7564,
+      "sha256": "05b8739b883397874b3cb39f6844e137840d4b2f0786b1202037ae7a8917fc24"
+    },
+    {
+      "path": "data/parquet/recipes/ccbgssse037_curios_esl.parquet",
+      "bytes": 4055,
+      "sha256": "97f8f098ba5382769d65ed37d75a750ecbf3f4fcba546c0f2685fc72bc1e7dd7"
+    },
+    {
+      "path": "data/parquet/recipes/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 4888,
+      "sha256": "b5f40a5c6533c84e9b4b9a856cd329bdc6bc5e73eea2db3869830bdea3b9e163"
+    },
+    {
+      "path": "data/parquet/recipes/dawnguard_esm.parquet",
+      "bytes": 6521,
+      "sha256": "cd3bd15a319c53247aa6585dafa3ae1440fc8643d0408fe3af374d5b671d4a66"
+    },
+    {
+      "path": "data/parquet/recipes/dragonborn_esm.parquet",
+      "bytes": 9236,
+      "sha256": "56e3c1f176f48813a21a9e7dc4de8b3329c06aa0ad34c12542c020e4da31c91c"
+    },
+    {
+      "path": "data/parquet/recipes/hearthfires_esm.parquet",
+      "bytes": 24562,
+      "sha256": "9be466a050e8804eb7de5446f046d32c379371b89ed4dc74e508ca9ed7247e69"
+    },
+    {
+      "path": "data/parquet/recipes/skyrim_esm.parquet",
+      "bytes": 20968,
+      "sha256": "c5f407ed129b5e059a57102cf00ce3fcb2de9202978d70c345e7a0508c65f918"
+    },
+    {
+      "path": "data/parquet/recipes/update_esm.parquet",
+      "bytes": 3395,
+      "sha256": "65abe5650cb63bd9bc3b7b57ea43e857cdfe0363e8a520afb6486f4974300266"
+    },
+    {
+      "path": "data/parquet/records/_resourcepack_esl.parquet",
+      "bytes": 9211,
+      "sha256": "945f69de42dee0e4d73e87c4a938ad2236c56aee72e8c465b384678b795b28f0"
+    },
+    {
+      "path": "data/parquet/records/ccbgssse001_fish_esm.parquet",
+      "bytes": 85410,
+      "sha256": "ec2f23750894c7901b94117c21826a76853f37822cd5cbd8641d91d10b4fde8a"
+    },
+    {
+      "path": "data/parquet/records/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 40900,
+      "sha256": "5e2d183bc23de31f238aac25b81581fb1bbb278fa4eafa90f9c176cd8d89d9f5"
+    },
+    {
+      "path": "data/parquet/records/ccbgssse037_curios_esl.parquet",
+      "bytes": 5716,
+      "sha256": "54d27401640f5cb35691070367ad1f325ae8fc600683748e39c00c48225772fd"
+    },
+    {
+      "path": "data/parquet/records/ccqdrsse001_survivalmode_esl.parquet",
+      "bytes": 16261,
+      "sha256": "0072c8f8812da4cbc63e4272eedd5810e7e4e269a618fe05993a1456fca7e922"
+    },
+    {
+      "path": "data/parquet/records/dawnguard_esm.parquet",
+      "bytes": 947494,
+      "sha256": "0989f1148206ec0385d422bce2d1f7eebda90b808960f3e4de8d62d4cbd55789"
+    },
+    {
+      "path": "data/parquet/records/dragonborn_esm.parquet",
+      "bytes": 1646590,
+      "sha256": "73f0ce5e4394cf6533ee5b56a6bd2d15606579bc7826d1db867406e07a8199ae"
+    },
+    {
+      "path": "data/parquet/records/hearthfires_esm.parquet",
+      "bytes": 229667,
+      "sha256": "9d5bf41db5bbbc41da23be982b6c250f3546af066614a6374e0bcaae6401ef41"
+    },
+    {
+      "path": "data/parquet/records/skyrim_esm.parquet",
+      "bytes": 7980717,
+      "sha256": "08062f57c6db35840cf0ea1b5eb9862f3ee6f983b2b0a7e8fa4da7dd4fd29e90"
+    },
+    {
+      "path": "data/parquet/records/update_esm.parquet",
+      "bytes": 198505,
+      "sha256": "a5c64b8e567d7804bee044c8ae7701b8d60bbc774610c34de49610d361e13dbc"
+    },
+    {
+      "path": "data/parquet/regions/dawnguard_esm.parquet",
+      "bytes": 16549,
+      "sha256": "ec458df87c6d9dc8946dabc3fab969f2727741561473e3fd20f077d53c2bf4dc"
+    },
+    {
+      "path": "data/parquet/regions/dragonborn_esm.parquet",
+      "bytes": 5681,
+      "sha256": "298b9178f34cee474fb9af609ab73dace58c76b55af6eabc1a643121a71efc83"
+    },
+    {
+      "path": "data/parquet/regions/skyrim_esm.parquet",
+      "bytes": 42669,
+      "sha256": "060869aff2f2eb0563e098e186db72eb0fc01f50c1334a6df47e34b722c24ff9"
+    },
+    {
+      "path": "data/parquet/regions/update_esm.parquet",
+      "bytes": 3936,
+      "sha256": "8312270a5efa12559860f234bf7aba2a5415f376fd9a3f8e72189a0ae5663f00"
+    },
+    {
+      "path": "data/parquet/terrain_cells/dawnguard_esm.parquet",
+      "bytes": 147729,
+      "sha256": "92bf866d208624bf95e00c4612860961d682f53931a57b8b222d397761842923"
+    },
+    {
+      "path": "data/parquet/terrain_cells/dragonborn_esm.parquet",
+      "bytes": 1277031,
+      "sha256": "81a94fde527a5f424a01841b18123f4146fb5b4dc8a3093abaa45c30ba29cd39"
+    },
+    {
+      "path": "data/parquet/terrain_cells/hearthfires_esm.parquet",
+      "bytes": 6156,
+      "sha256": "6e2a6c0d57864d8c2aa9078a32367c9bff72704bb619dfd31b3a28358e6d885c"
+    },
+    {
+      "path": "data/parquet/terrain_cells/skyrim_esm.parquet",
+      "bytes": 964785,
+      "sha256": "35b66eab776d0bf3cd6cbe73eb6cbd6391e9566238f124a5955da3cbf6dc9ca4"
+    },
+    {
+      "path": "data/parquet/terrain_cells/update_esm.parquet",
+      "bytes": 129117,
+      "sha256": "a88635d6a4a6a49ab6eeef49465088ae4e37aa49f666acc493580c1b89d6e42b"
+    },
+    {
+      "path": "data/parquet/terrain_samples/dawnguard_esm.parquet",
+      "bytes": 331954,
+      "sha256": "b7c9deca93685d4d53b335f8fffa026ab70d44f5ab644904b6695b4085ca88b5"
+    },
+    {
+      "path": "data/parquet/terrain_samples/dragonborn_esm.parquet",
+      "bytes": 3668280,
+      "sha256": "94369bc8f1eab7041bb05d39b77ebc885743a38d3dff0d634ad3f2d1d08e789a"
+    },
+    {
+      "path": "data/parquet/terrain_samples/hearthfires_esm.parquet",
+      "bytes": 11749,
+      "sha256": "3cb64f7a2ad861a5493b7b255208b2964771318a0f06e4463162df2a304f0b83"
+    },
+    {
+      "path": "data/parquet/terrain_samples/skyrim_esm.parquet",
+      "bytes": 2692477,
+      "sha256": "633c9b0d83821b89fda3afb596e7b25eaa15e6d9d3277ead4119e8b5751ac999"
+    },
+    {
+      "path": "data/parquet/terrain_samples/update_esm.parquet",
+      "bytes": 312011,
+      "sha256": "edda21ac04523adfb5de4bbf2d6c7664d05de6f5e4b82995eb778d2f75b883cd"
+    },
+    {
+      "path": "data/parquet/textures/_resourcepack_bsa.parquet",
+      "bytes": 28624,
+      "sha256": "3328be1a315a3955b9e886887e169af44b79d6ae71a1b6b8220f066e285c9dc5"
+    },
+    {
+      "path": "data/parquet/textures/ccbgssse001_fish_bsa.parquet",
+      "bytes": 27334,
+      "sha256": "c4d3af00559bcc73027e91abd5f6fc14f5d39ce72a0c3c9afedfe0d1c22b3441"
+    },
+    {
+      "path": "data/parquet/textures/ccbgssse025_advdsgs_bsa.parquet",
+      "bytes": 30596,
+      "sha256": "b35985e89fafa33cac8205034e4f65a224fce4321fa6d74405f764274bd16917"
+    },
+    {
+      "path": "data/parquet/textures/ccbgssse037_curios_bsa.parquet",
+      "bytes": 15412,
+      "sha256": "03006e3a51e22e0a124a410e5434a210f5482152ff0eb98890ccdf638e6dabe5"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___interface_bsa.parquet",
+      "bytes": 18547,
+      "sha256": "0f8bf8316db546509271c557d52cdce2d184f1bf928b2e019a4c9d49162329b1"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures0_bsa.parquet",
+      "bytes": 320870,
+      "sha256": "a6f2b7adc2c1fc08841a5314196972a7fdf44a3e83973dec5bda1fce33c9b34c"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures1_bsa.parquet",
+      "bytes": 86998,
+      "sha256": "20240a9a6dbdefafe3c6064a2b0ccc06df728608d8b17bc7840fb2b34d4d53d5"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures2_bsa.parquet",
+      "bytes": 99136,
+      "sha256": "7dcf9c5364680830f7a926c979e22dd082e4724954727f343ee9a270b1153ce5"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures3_bsa.parquet",
+      "bytes": 170222,
+      "sha256": "44e9606db639df3092459f89c0fb9194248a75be59c99c04c3837cab630c38b2"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures4_bsa.parquet",
+      "bytes": 113152,
+      "sha256": "27113662d878b2fb0b9b07bd46a9281439960bda4be79965155f387b8b7e57f5"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures5_bsa.parquet",
+      "bytes": 240191,
+      "sha256": "e3d627f687b3ca1dadefeefa9ffab94ba2b92096ee396feb5141e7ec7f0e622f"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures6_bsa.parquet",
+      "bytes": 397900,
+      "sha256": "bc132b85d2c937766fe3147037deef9859bbc79b2754580478ec31d2f7b679f4"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures7_bsa.parquet",
+      "bytes": 411783,
+      "sha256": "0753c520a0bd204f77d864434f26cfd6940f9abef54221bfc3122cd697cbcf73"
+    },
+    {
+      "path": "data/parquet/textures/skyrim___textures8_bsa.parquet",
+      "bytes": 24243,
+      "sha256": "5dfa23b38c6037af19dc3f108a1547fb63237418abc0031baa36c00880e6bcda"
+    },
+    {
+      "path": "data/parquet/weathers/dawnguard_esm.parquet",
+      "bytes": 4350,
+      "sha256": "7b24dfc3c3aba7ace4f1cf164c5902ddabe26d99c8bed897045f61fa69ad43a9"
+    },
+    {
+      "path": "data/parquet/weathers/dragonborn_esm.parquet",
+      "bytes": 3993,
+      "sha256": "1c3115913753f2e129d65305fee044bfb11ef327c939dff0f7ec78a20f195795"
+    },
+    {
+      "path": "data/parquet/weathers/skyrim_esm.parquet",
+      "bytes": 6478,
+      "sha256": "9f0706fc1c3000a7be3ab0cf7cb0508b7e8cd1bd5a9abbcbaccb5a3400999287"
+    },
+    {
+      "path": "data/parquet/weathers/update_esm.parquet",
+      "bytes": 5547,
+      "sha256": "62f0b392bea70448a8a286fdff2afd92dc60a2896d905acd640f2cce2c082010"
+    },
+    {
+      "path": "data/parquet/worldspaces/ccbgssse001_fish_esm.parquet",
+      "bytes": 3891,
+      "sha256": "5e8e3b301cc51f67541f91d06a29db3dedeabfbbe7e97f7b09b72f102e834d73"
+    },
+    {
+      "path": "data/parquet/worldspaces/ccbgssse025_advdsgs_esm.parquet",
+      "bytes": 3199,
+      "sha256": "8f7a510079f2dcb3b4495f8741ed71db84785d5d6ae000be4873e829ccfc30d1"
+    },
+    {
+      "path": "data/parquet/worldspaces/dawnguard_esm.parquet",
+      "bytes": 3848,
+      "sha256": "89ba4a765404842091ebaf8546421de2ac87a32d3da86fe64ba56bc4b7cec506"
+    },
+    {
+      "path": "data/parquet/worldspaces/dragonborn_esm.parquet",
+      "bytes": 3292,
+      "sha256": "f43f7908e23abed34889588b1ea5f2e21bbb35d058a30978670ae52ee6a4132f"
+    },
+    {
+      "path": "data/parquet/worldspaces/hearthfires_esm.parquet",
+      "bytes": 3063,
+      "sha256": "f309089ac15c1550e0a030a0cfbfcff7f233ada593963151150a63575be74c97"
+    },
+    {
+      "path": "data/parquet/worldspaces/skyrim_esm.parquet",
+      "bytes": 4626,
+      "sha256": "f8ef9ae33cab721b6e97dedf268ad066fb283812ca79295b1037b9b47f65649d"
+    },
+    {
+      "path": "data/parquet/worldspaces/update_esm.parquet",
+      "bytes": 3580,
+      "sha256": "09c6fd88988ecde3fc74c4ad73c2d7ff314c59423c7aea44c5d60fd779164388"
+    },
+    {
+      "path": "Directory.Build.props",
+      "bytes": 477,
+      "sha256": "bff58a7bc5b30a640f9175a58c7ddbaffbbcc29133e3b11499efed924f7d82b6"
+    },
+    {
+      "path": "Directory.Build.targets",
+      "bytes": 524,
+      "sha256": "ba2783910d1730aac15b685e3ba8ed55ec18b3c7fbc48acec2314e8c843d20f9"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "bytes": 704,
+      "sha256": "a0d134dc356b6edd9fa9aaef4535910f52e3eeebf224ad9e03bbed6590150ca0"
+    },
+    {
+      "path": "docs/AGI_APPLICATIONS.md",
+      "bytes": 20600,
+      "sha256": "051910cf6d37626b4d7ceaa0fe62201450d468ae3c5e24d976a1c356a90cb4da"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 6357,
+      "sha256": "2ad4da5010b3e2beb51861f1d81ad5afa7883a048e327c4818c4fbb5c3e42f37"
+    },
+    {
+      "path": "docs/DATA_DICTIONARY.md",
+      "bytes": 8461,
+      "sha256": "4636f86b60c5bb5fa8354ec44a17b71ad7200a9473bc70e2867cf9e6ae73c3c8"
+    },
+    {
+      "path": "docs/EXTRACTION_METHODOLOGY.md",
+      "bytes": 4915,
+      "sha256": "857b067deb851f6cf5d9b9b655e46c59e5e3268de50882f4c1493d3bee665b4c"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "bytes": 4912,
+      "sha256": "c3ff0aeeea7f142062a92a61ce9e4a7abc9930c07cf87deef4f6c536815474f1"
+    },
+    {
+      "path": "docs/METRIC_DEFINITIONS.md",
+      "bytes": 6118,
+      "sha256": "f97b738222482814151008e098c8aa1fb52458d2720921dfa4a212110a1ce373"
+    },
+    {
+      "path": "docs/RECOVERY.md",
+      "bytes": 1430,
+      "sha256": "87df32c5e1e180acb1a9d20a935fe60406e98e8c42e1ae01b2362b26a0e6c98b"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 4005,
+      "sha256": "83623aa41fb942baa0dc458f4393d1c889f907030c2fbd70f9616ed5d6b7f485"
+    },
+    {
+      "path": "docs/RESEARCH_VERIFICATION.md",
+      "bytes": 38573,
+      "sha256": "b6e6bb11b12819caf70e3d4c7448d6ec21d820ed02d5c5ba7b1b81a924745eaf"
+    },
+    {
+      "path": "global.json",
+      "bytes": 81,
+      "sha256": "75b1a5fb21921e9a75b7dd1ad334877c7e81cec35e5c57b991463267cdb2274c"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 355,
+      "sha256": "90b6b6f07ab9f911f3933f71b3799987a430c16722c9c60ac3fcf13a68d83e0b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8111,
+      "sha256": "f90304ab1bc1e4dc54865c0521de1dbbec0d2619ec6e3b419dcf0b69daeb2e13"
+    },
+    {
+      "path": "reports/artifacts/analysis_free-cc.json",
+      "bytes": 2807722,
+      "sha256": "63f4ad354b866991816a02e567e5dc7d8298a28b1781717fce9560da160a6086"
+    },
+    {
+      "path": "reports/artifacts/analysis_official-dlc.json",
+      "bytes": 2792422,
+      "sha256": "a0dbc201b293f11ff8ac61b4f802daf6a17a33f69ab1765a01d6db3d4cc88435"
+    },
+    {
+      "path": "reports/artifacts/analysis_vanilla.json",
+      "bytes": 2715266,
+      "sha256": "6a371f8be80ffb3453ed22601cf2ca30adbae56f5063db63fe5abe70af20273e"
+    },
+    {
+      "path": "reports/artifacts/metric_observations.json",
+      "bytes": 70677,
+      "sha256": "07855bb6a2a6345fa2bcb41751825bbc35a7b19bf09b1a3eb076af4f3f1b8872"
+    },
+    {
+      "path": "reports/artifacts/verification_matrix.json",
+      "bytes": 26641,
+      "sha256": "8c0945e8125ccc5d6b9dc06d460cc2127bf065da7ef5b15c869b3a6d28a4ff49"
+    },
+    {
+      "path": "reports/skyrim_world_archaeology_atlas.html",
+      "bytes": 4512393,
+      "sha256": "9d72510b9e68e8c45fd95c7205623ed4c8dd55d8d60561e4749a3b4b1683b4f0"
+    },
+    {
+      "path": "research/ORIGINAL_GEMINI_RESEARCH_REPORT.md",
+      "bytes": 152769,
+      "sha256": "47d656df70a8a2abb1dd6556dddde1f5eee74f377502ce3895d635fec335c191"
+    },
+    {
+      "path": "schemas/001_analytical_schema.sql",
+      "bytes": 3990,
+      "sha256": "042c27e08f5d4ca1dba7aa24d9d63ca221a0c4de71b4a1b149ced8b88a263e77"
+    },
+    {
+      "path": "src/Analysis/AnalysisEngine.cs",
+      "bytes": 2423,
+      "sha256": "4c1e8ed66f0938b26befc09bdfb4d53035f45305c4516c435178d3923f4fe368"
+    },
+    {
+      "path": "src/Analysis/WorldArchaeologist.Analysis.csproj",
+      "bytes": 420,
+      "sha256": "256c92dcbd97c771ca7babd03ecb9216374eb0cf34be3a022e398fd507686be7"
+    },
+    {
+      "path": "src/CLI/Program.cs",
+      "bytes": 18296,
+      "sha256": "4f1cc598ad46ca4e5935b09cbc75a5ba7fac2ba25ac2cfeae83f0c36fba072da"
+    },
+    {
+      "path": "src/CLI/WorldArchaeologist.Cli.csproj",
+      "bytes": 767,
+      "sha256": "24f247429df174733602234dc9b53bb3f83358c37e8a9155992e9f709ff8e892"
+    },
+    {
+      "path": "src/Core/ContentScope.cs",
+      "bytes": 7749,
+      "sha256": "083378584586e97744208fc5cf826535a5ce1f154ce860fd890d952aca864dcf"
+    },
+    {
+      "path": "src/Core/EpistemicModels.cs",
+      "bytes": 786,
+      "sha256": "a84a7de46b97a78e3d5aa38df0282b4eb8f8dce1cbb1b1534cec9c5453f6ee23"
+    },
+    {
+      "path": "src/Core/ExtractionRows.cs",
+      "bytes": 11913,
+      "sha256": "8c3d3448fe234a9fe801b5efe470b946fc4cbde858a64851bca6d97ccde937e3"
+    },
+    {
+      "path": "src/Core/InstallationModels.cs",
+      "bytes": 1875,
+      "sha256": "d8a5230f57fdc4d504235fe6a2127d87aa39a34c68f8b30e8ea6b1418856beda"
+    },
+    {
+      "path": "src/Core/WorldArchaeologist.Core.csproj",
+      "bytes": 141,
+      "sha256": "cd29fe326ecf37fb1affb0e9480853d1160ed4a0bcdf3b60b6e2e4676234fda2"
+    },
+    {
+      "path": "src/Extractors/Skyrim/SkyrimArchiveExtractor.cs",
+      "bytes": 16895,
+      "sha256": "aa98e71c26e154d7d735af34bb5b295b9c5fa9b3823264f562d03727b085ce7f"
+    },
+    {
+      "path": "src/Extractors/Skyrim/SkyrimInstallationDiscoverer.cs",
+      "bytes": 13060,
+      "sha256": "201ca2828bd8b827964b76e5b9fe9a1cfef7cc6d034753c56a6c988151bfa773"
+    },
+    {
+      "path": "src/Extractors/Skyrim/SkyrimPluginExtractor.cs",
+      "bytes": 67248,
+      "sha256": "eb810cb7e36e87b5e255b0c1c81a809e98802cac2d21b937f48ad83f6dd524e1"
+    },
+    {
+      "path": "src/Extractors/Skyrim/WorldArchaeologist.Extractors.Skyrim.csproj",
+      "bytes": 600,
+      "sha256": "70dd76c297c844feec4fac0ad955c977e5f80a69235e8838bf00cd9d8f0a3386"
+    },
+    {
+      "path": "src/Normalization/DdsHeaderParser.cs",
+      "bytes": 6219,
+      "sha256": "a49419cc569888f97739d7a239cc9394689874889a93f426e89997f0df94ea4b"
+    },
+    {
+      "path": "src/Normalization/SemanticClassifier.cs",
+      "bytes": 34694,
+      "sha256": "2df0eed95c9420868ec591a2b11291fc8fd5ac696853d0bd78ba872055eaf0b3"
+    },
+    {
+      "path": "src/Normalization/SkyrimUnits.cs",
+      "bytes": 2060,
+      "sha256": "54e060243ebec2f23668186fbb028d4fae65357959ae1d84bfaf92c7a04f13ad"
+    },
+    {
+      "path": "src/Normalization/WorldArchaeologist.Normalization.csproj",
+      "bytes": 253,
+      "sha256": "d09ceda4aa478c169466696d897fa65e7c634a40ba0d5609ef061629a51ed657"
+    },
+    {
+      "path": "src/Reporting/ReportGenerator.cs",
+      "bytes": 2156,
+      "sha256": "8f0fbb43628e051511079aed1b749f1a8608cfc9e5f6614812737ff9b2c84ca8"
+    },
+    {
+      "path": "src/Reporting/WorldArchaeologist.Reporting.csproj",
+      "bytes": 411,
+      "sha256": "651c95bf0bce6f44f0ee6ecae3884ad68d2d9c000bc88d0d6457dddbb92d6050"
+    },
+    {
+      "path": "src/Storage/AnalyticalDatabase.cs",
+      "bytes": 13289,
+      "sha256": "a6efa5ed7499c23ac5aebc35f78c924e385cf3c47efebeba1d3fff9768b6e59d"
+    },
+    {
+      "path": "src/Storage/ParquetDatasetWriter.cs",
+      "bytes": 994,
+      "sha256": "6ac0b6bef8b67c53c7c92a37ff957bda312d8299f30f05c01b36945b5cac67d8"
+    },
+    {
+      "path": "src/Storage/WorldArchaeologist.Storage.csproj",
+      "bytes": 350,
+      "sha256": "0b47367fcf1fca46e2a46df2f71708087697709bff1ce5362e96bee2f4b1be89"
+    },
+    {
+      "path": "tests/WorldArchaeologist.Tests/ArchaeologistContractTests.cs",
+      "bytes": 20383,
+      "sha256": "d98ad7df14a74af3397fee624cbe00be4dd0ac91bda72c2eb761986b3712859c"
+    },
+    {
+      "path": "tests/WorldArchaeologist.Tests/WorldArchaeologist.Tests.csproj",
+      "bytes": 960,
+      "sha256": "62687eee885c0cc18887752e51d3060f0f67c118db5b9e66064eea75f5e7baa6"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 13406,
+      "sha256": "d4244aba595684bd151b4e10c1b0caca6ce76b7908c540f37ef35da5ce02e579"
+    },
+    {
+      "path": "world-archaeologist.cmd",
+      "bytes": 337,
+      "sha256": "d5b3c13137f012c8aa746bc12c88ff9acdc86556f5989e2fcabf5f3bd9ea97fd"
+    },
+    {
+      "path": "WorldArchaeologist.slnx",
+      "bytes": 1065,
+      "sha256": "bc12ea741582b297096f683b6bf6bb2d330e672f644db204350661ffbd402781"
+    }
+  ]
+}

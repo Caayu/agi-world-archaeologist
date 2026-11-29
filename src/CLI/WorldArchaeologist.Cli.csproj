@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>world-archaeologist</AssemblyName>
+    <RootNamespace>WorldArchaeologist.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\WorldArchaeologist.Core.csproj" />
+    <ProjectReference Include="..\Normalization\WorldArchaeologist.Normalization.csproj" />
+    <ProjectReference Include="..\Storage\WorldArchaeologist.Storage.csproj" />
+    <ProjectReference Include="..\Extractors\Skyrim\WorldArchaeologist.Extractors.Skyrim.csproj" />
+    <ProjectReference Include="..\Analysis\WorldArchaeologist.Analysis.csproj" />
+    <ProjectReference Include="..\Reporting\WorldArchaeologist.Reporting.csproj" />
+  </ItemGroup>
+</Project>

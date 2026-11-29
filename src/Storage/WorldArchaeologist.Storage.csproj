@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>WorldArchaeologist.Storage</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\WorldArchaeologist.Core.csproj" />
+    <PackageReference Include="DuckDB.NET.Data.Full" />
+    <PackageReference Include="Parquet.Net" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>WorldArchaeologist.Extractors.Skyrim</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\WorldArchaeologist.Core.csproj" />
+    <ProjectReference Include="..\..\Normalization\WorldArchaeologist.Normalization.csproj" />
+    <ProjectReference Include="..\..\Storage\WorldArchaeologist.Storage.csproj" />
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" />
+    <PackageReference Include="Mutagen.Bethesda.Core" />
+    <PackageReference Include="niflysharp" />
+  </ItemGroup>
+</Project>
