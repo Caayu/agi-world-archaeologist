@@ -33,6 +33,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
             SUM(CASE WHEN r.IsInitiallyDisabled THEN 1 ELSE 0 END) AS disabled_records,
             SUM(CASE WHEN r.IsPersistent THEN 1 ELSE 0 END) AS persistent_records
         FROM raw_records r
+        WHERE r.SourcePlugin IN (SELECT DISTINCT SourcePlugin FROM eff_records)
         GROUP BY r.SourcePlugin
         ORDER BY MIN(r.LoadOrderIndex);
     """)
@@ -47,6 +48,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
             SUM(CASE WHEN IsOverride THEN 1 ELSE 0 END) AS override_records,
             SUM(CASE WHEN IsDeleted THEN 1 ELSE 0 END) AS deleted_records
         FROM raw_records
+        WHERE SourcePlugin IN (SELECT DISTINCT SourcePlugin FROM eff_records)
         GROUP BY SourcePlugin, RecordType
         ORDER BY MIN(LoadOrderIndex), total_records DESC;
     """, out_dir / "signature_census_by_plugin.parquet")
@@ -177,7 +179,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
     result["ingredients_by_origin_plugin"] = query_records(con, """
         SELECT OriginPlugin AS plugin, COUNT(DISTINCT FormKey) AS ingredient_count
         FROM raw_base_objects
-        WHERE RecordType = 'INGR' AND OriginPlugin = SourcePlugin
+        WHERE RecordType = 'INGR' AND OriginPlugin = SourcePlugin AND SourcePlugin IN (SELECT DISTINCT SourcePlugin FROM eff_records)
         GROUP BY OriginPlugin
         ORDER BY ingredient_count DESC;
     """)
@@ -319,7 +321,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
         result["mesh_subfolders_and_orphans"] = query_records(con, """
             WITH ref_meshes AS (
                 SELECT DISTINCT LOWER(TargetPath) AS mesh_path
-                FROM raw_asset_dependencies
+                FROM eff_asset_dependencies
                 WHERE SourceKind = 'record_to_mesh'
             )
             SELECT
@@ -395,7 +397,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
 
         tex_reuse = query_records(con, """
             SELECT TargetPath AS texture_path, COUNT(DISTINCT SourceId) AS mesh_users
-            FROM raw_asset_dependencies
+            FROM eff_asset_dependencies
             WHERE SourceKind = 'mesh_to_texture'
             GROUP BY TargetPath
             ORDER BY mesh_users DESC;
@@ -405,7 +407,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
         result["texture_reuse_stats"] = distribution_stats(users_arr)
         result["texture_reuse_gini"] = gini_coefficient(users_arr)
 
-        non_fg_tris = con.execute("SELECT TotalTriangles FROM eff_meshes WHERE MeshRole = 'main' AND TotalTriangles > 0;").fetchnumpy()["TotalTriangles"]
+        non_fg_tris = con.execute("SELECT TotalTriangles FROM eff_meshes WHERE MeshRole = 'main' AND TotalTriangles > 0 AND NOT ArchiveConflict;").fetchnumpy()["TotalTriangles"]
         tri_stats = distribution_stats(non_fg_tris)
         result["main_mesh_triangle_distribution"] = tri_stats
 
@@ -421,6 +423,7 @@ def run_asset_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: str
             "Observed",
             numeric_value=tri_stats["median"],
             distribution=tri_stats,
+            limitations="Excludes paths with conflicting archive bytes; missing/invalid NIF parsing and runtime archive priority are not resolved.",
         )
 
     return result

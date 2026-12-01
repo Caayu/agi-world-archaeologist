@@ -40,41 +40,6 @@ public sealed class SkyrimPluginExtractor
     public static string? FormatNullableKey(FormKey? fk) =>
         fk is { IsNull: false } v ? FormatKey(v) : null;
 
-    private string PrepareLocalStringsCache(string dataPath)
-    {
-        var stringsCacheDir = Path.Combine(Path.GetDirectoryName(_db.ParquetRootDir)!, "cache", "strings");
-        Directory.CreateDirectory(stringsCacheDir);
-        var sentinel = Path.Combine(stringsCacheDir, "dragonborn_english.strings");
-        if (File.Exists(sentinel))
-            return stringsCacheDir;
-
-        foreach (var bsaFile in Directory.EnumerateFiles(dataPath, "*.bsa", SearchOption.TopDirectoryOnly))
-        {
-            var fn = Path.GetFileName(bsaFile);
-            if (!fn.Contains("Interface", StringComparison.OrdinalIgnoreCase) && !fn.StartsWith("cc", StringComparison.OrdinalIgnoreCase) && !fn.StartsWith("_Resource", StringComparison.OrdinalIgnoreCase))
-                continue;
-            try
-            {
-                var reader = Archive.CreateReader(GameRelease.SkyrimSE, new FilePath(bsaFile));
-                foreach (var af in reader.Files)
-                {
-                    var ext = Path.GetExtension(af.Path).ToLowerInvariant();
-                    if (ext is ".strings" or ".dlstrings" or ".ilstrings")
-                    {
-                        var outPath = Path.Combine(stringsCacheDir, Path.GetFileName(af.Path));
-                        if (!File.Exists(outPath))
-                            File.WriteAllBytes(outPath, af.GetBytes());
-                    }
-                }
-            }
-            catch
-            {
-                // Ignore non-strings archives
-            }
-        }
-        return stringsCacheDir;
-    }
-
     public async Task ExtractPluginsAsync(
         string dataPath,
         IReadOnlyList<string> orderedPlugins,
@@ -82,12 +47,12 @@ public sealed class SkyrimPluginExtractor
         CancellationToken ct = default)
     {
         var symbols = new MasterSymbolLookup();
-        var stringsDir = PrepareLocalStringsCache(dataPath);
         var readParams = new BinaryReadParameters
         {
             StringsParam = new StringsReadParameters
             {
-                StringsFolderOverride = new DirectoryPath(stringsDir),
+                StringsFolderOverride = new DirectoryPath(Path.Combine(dataPath, "Strings")),
+                BsaFolderOverride = new DirectoryPath(dataPath),
                 TargetLanguage = Language.English
             }
         };
@@ -889,7 +854,7 @@ public sealed class SkyrimPluginExtractor
                 value,
                 interaction,
                 playable,
-                manipulable,
+                manipulable && cls.Family != "Marcadores técnicos",
                 questItem,
                 bw,
                 bd,

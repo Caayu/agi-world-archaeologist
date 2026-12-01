@@ -12,6 +12,7 @@ THIS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(THIS_DIR))
 
 from verification_builder import build_verification_matrix
+from documentation_builder import build_documentation
 
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -19,7 +20,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGI Research — Skyrim World Archaeology Atlas (v0.1)</title>
+<title>AGI Research — Skyrim World Archaeology Atlas (v0.1.1)</title>
 <style>
 :root {
   --bg: #0b0e13;
@@ -239,7 +240,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
 <body>
 <header>
   <div>
-    <div class="brand-title">AGI RESEARCH — SKYRIM WORLD ARCHAEOLOGY ATLAS <span style="color:var(--accent)">v0.1</span></div>
+    <div class="brand-title">AGI RESEARCH — SKYRIM WORLD ARCHAEOLOGY ATLAS <span style="color:var(--accent)">v0.1.1</span></div>
     <div class="brand-sub" id="prov-banner">Loading provenance...</div>
   </div>
   <div class="controls-bar">
@@ -264,6 +265,18 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
 </nav>
 
 <main>
+  <div class="panel" style="padding:14px;line-height:1.6">
+    <strong>v0.1.1 — dados estáticos, definições explícitas.</strong>
+    Contagens de definições, instâncias, caminhos e hashes são distintas. BSAs base da SE incluem assets das DLCs mesmo no escopo vanilla.
+    Inicialmente habilitado não significa disponível no gameplay; manipulabilidade é proxy de tipo/família.
+    NAVM soma triângulos e pode sobrepor superfícies; terreno seco não prova área jogável.
+    Rotas e LOS são estimativas, sem oclusão de meshes, árvores, clima ou câmera.
+    <a href="../docs/METRIC_DEFINITIONS.md">Dicionário</a> · <a href="../docs/LIMITATIONS.md">Limitações</a> ·
+    <a href="../docs/AGI_APPLICATIONS.md">Aplicações AGI</a> · <a href="baseline/v0.1/skyrim_world_archaeology_atlas.html">Baseline Carbon v0.1 (não validado)</a>
+    <details><summary>Auditoria focalizada e contratos das métricas neste escopo</summary>
+      <div id="recovery-audit" class="table-wrap"></div><div id="metric-contracts" class="table-wrap"></div>
+    </details>
+  </div>
   <!-- 01 OVERVIEW -->
   <section class="tab-section active" id="tab-overview">
     <div class="kpi-grid" id="overview-kpis"></div>
@@ -345,7 +358,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       </div>
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Engenharia da Percepção: Raycasting LOS &amp; Ritmo em Trajetórias Reais</span>
+          <span class="panel-title">Estimativa de Visibilidade Topográfica e Rotas Heurísticas</span>
           <span class="panel-note">DEM 14,63 m (visibilidade orográfica potencial; exclui copa vegetal)</span>
         </div>
         <div class="table-wrap" id="los-table"></div>
@@ -384,7 +397,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">Engenharia de Objetos Cotidianos: Proximidade 3D em Interiores (cKDTree)</span>
-          <span class="panel-note">Coocorrência espacial causal (Seção 13)</span>
+          <span class="panel-note">Associação espacial descritiva; sem causalidade (Seção 13)</span>
         </div>
         <div class="table-wrap" id="cooccur-table"></div>
       </div>
@@ -501,7 +514,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">Decomposição Ontológica de Registros QUST por Plugin</span>
-          <span class="panel-note">Jogáveis c/ objetivos vs. Radiant vs. World Encounters vs. Contêineres Internos</span>
+          <span class="panel-note">Candidatas estruturais com nome, objetivos e estágios; não verificadas em gameplay</span>
         </div>
         <div class="table-wrap" id="quests-plugin-table"></div>
       </div>
@@ -516,8 +529,8 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     <div class="grid-2">
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Auditoria Física da Economia: Violação de Conservação de Massa em Receitas (COBJ)</span>
-          <span class="panel-note">Exemplos extremos de criação/perda artificial de massa</span>
+          <span class="panel-title">Balanço do Peso de Inventário em Receitas (COBJ)</span>
+          <span class="panel-note">Weight é peso abstrato de inventário; não massa física medida</span>
         </div>
         <div class="table-wrap" id="recipes-table"></div>
       </div>
@@ -592,7 +605,8 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById('atlas-data').textContent);
-  let currentScope = 'official-dlc';
+  let currentScope = DATA.primary_scope;
+  document.getElementById('scope-select').value = currentScope;
   let verdictFilter = 'ALL';
 
   const fmtInt = n => (n === null || n === undefined || isNaN(n)) ? '—' : Math.round(Number(n)).toLocaleString('pt-BR');
@@ -664,7 +678,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       {l:'Texturas .DDS no Escopo', b:'OBSERVED', v:fmtInt(texDedup.total_files), s:`Hashes únicos: ${fmtInt(texDedup.unique_hashes)}`},
       {l:'Células (Int / Ext)', b:'OBSERVED', v:`${fmtInt(ms.interior_cells)} / ${fmtInt(ms.exterior_cells)}`, s:`Tamriel LAND: 11.186`},
       {l:'NPCs Únicos Posicionados', b:'OBSERVED', v:fmtInt(pop.total_placed_unique_named_humanoids), s:`Continente: ${fmtInt(pop.mainland_count)} · Solstheim: ${fmtInt(pop.solstheim_count)}`},
-      {l:'Missões Jogáveis', b:'DERIVED', v:fmtInt(ms.playable_quests), s:`Livros no escopo: ${fmtInt(ms.books)}`},
+      {l:'Candidatas a Missão', b:'INFERRED', v:fmtInt(ms.playable_quests), s:`Livros no escopo: ${fmtInt(ms.books)}`},
     ];
     document.getElementById('overview-kpis').innerHTML = kpis.map(k => `
       <div class="kpi-card">
@@ -723,12 +737,12 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       {key:'ep', label:'Classe Dominante'},
       {key:'scope', label:'Evidência Extraída / Fronteira Metodológica', wrap:true},
     ], [
-      {dom:'Registros & Ontologia ESM/ESL', status:'Completa (10 plugins)', ep:badgeHtml('Observed'), scope:'Todos os MajorRecords, overrides, flags de persistência, desabilitação e deleção separados em 7 escopos.'},
-      {dom:'Geografia, DEM VHGT, BorderRegion & NAVM', status:'Completa', ep:badgeHtml('Derived'), scope:'11.186 células em Tamriel, DEM 14,63 m, área exata de BorderRegion, tortuosidade sobre NAVM Preferred e raycasting LOS topográfico.'},
-      {dom:'Anatomia de Interiores & Iluminação', status:'Completa (690+ interiores)', ep:badgeHtml('Observed'), scope:'Área confirmada via NAVM, densidade obj/m², fração física manipulável, contraste cromático RGB e auditoria de upgrades de casas.'},
-      {dom:'Geometria NIF, Texturas DDS & Compressão', status:'Completa (22 BSAs)', ep:badgeHtml('Observed'), scope:'NiflySharp (triângulos, vértices, submeshes, colisores, órfãos) e cabeçalhos DDS + SHA-256 (duplicação binária exata).'},
-      {dom:'População, Demografia & Radiant AI', status:'Completa', ep:badgeHtml('Observed'), scope:'Censo único nomeado continente vs Solstheim, concentração nas 9 capitais, auditoria de leitos/casas e curva 24h de pacotes PACK.'},
-      {dom:'Missões, Economia COBJ, Áudio & Animações', status:'Completa (Estática)', ep:badgeHtml('Derived'), scope:'Grafo de dependências QUST, motivos Doran & Parberry, auditoria de conservação de massa em 1.313 receitas, 75.408 .fuz e 7.699 .hkx.'},
+      {dom:'Registros & Ontologia ESM/ESL', status:'Por escopo selecionado', ep:badgeHtml('Observed'), scope:'Todos os MajorRecords, overrides, flags de persistência, desabilitação e deleção separados em 7 escopos.'},
+      {dom:'Geografia, DEM VHGT, BorderRegion & NAVM', status:'Estática, com limitações', ep:badgeHtml('Derived'), scope:'11.186 células em Tamriel, DEM 14,63 m, polígono BorderRegion; rotas heurísticas e LOS por altura média de células de 58,52 m.'},
+      {dom:'Anatomia de Interiores & Iluminação', status:'Estática, com inferências', ep:badgeHtml('Observed'), scope:'Soma das projeções NAVM, não união geométrica, densidade obj/m², fração física manipulável, contraste cromático RGB e auditoria de upgrades de casas.'},
+      {dom:'Geometria NIF, Texturas DDS & Compressão', status:'Metadados em cache', ep:badgeHtml('Observed'), scope:'NiflySharp (triângulos, vértices, submeshes, colisores, órfãos) e cabeçalhos DDS + SHA-256 (duplicação binária exata).'},
+      {dom:'População, Demografia & Radiant AI', status:'Estática, com limitações', ep:badgeHtml('Observed'), scope:'Censo único nomeado continente vs Solstheim, concentração nas 9 capitais, auditoria de leitos/casas e curva 24h de vínculos PACK, sem execução de comportamentos.'},
+      {dom:'Missões, Economia COBJ, Áudio & Animações', status:'Estática, com limitações', ep:badgeHtml('Derived'), scope:'Grafo de dependências QUST, motivos Doran & Parberry, auditoria de conservação de massa em 1.313 receitas, 75.408 .fuz e 7.699 .hkx.'},
       {dom:'Mutações de Runtime Papyrus & Grama Procedural', status:'Fronteira Estática Declarada', ep:badgeHtml('Unavailable'), scope:'Bytecodes .pex e instanciamento volátil de tufos GRAS em memória de runtime não são inventados estaticamente (ver LIMITATIONS.md).'},
     ]);
   }
@@ -741,8 +755,8 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     document.getElementById('world-kpis').innerHTML = [
       {l:'Tamriel Bounding Box', b:'DERIVED', v:`${fmtDec(ta.bbox_area_km2,2)} km²`, s:`${ta.width_ew_km} × ${ta.height_ns_km} km (119×94)`},
       {l:'Polígono BorderRegion', b:'DERIVED', v:`${fmtDec(ta.border_region_shoelace_km2,2)} km²`, s:`Terra seca: ${fmtDec(ta.dry_land_inside_borders_km2,2)} km²`},
-      {l:'Terra Caminhável (≤45°)', b:'DERIVED', v:`${fmtDec(ta.walkable_slope_le_45deg_km2,2)} km²`, s:`Suave (≤30°): ${fmtDec(ta.gentle_slope_le_30deg_km2,2)} km²`},
-      {l:'NavMesh Exterior Confirmada', b:'DERIVED', v:`${fmtDec(ta.confirmed_navmesh_projected_km2,2)} km²`, s:`Superfície 3D: ${fmtDec(ta.confirmed_navmesh_3d_surface_km2,2)} km²`},
+      {l:'Terreno Seco ≤45° (estimativa)', b:'ESTIMATED', v:`${fmtDec(ta.walkable_slope_le_45deg_km2,2)} km²`, s:`Suave (≤30°): ${fmtDec(ta.gentle_slope_le_30deg_km2,2)} km²`},
+      {l:'Soma de Projeções NAVM', b:'DERIVED', v:`${fmtDec(ta.confirmed_navmesh_projected_km2,2)} km²`, s:`Superfície 3D: ${fmtDec(ta.confirmed_navmesh_3d_surface_km2,2)} km²`},
       {l:'Pico Throat of the World', b:'DERIVED', v:`${fmtDec(ta.max_land_vertex_asl_m,2)} m`, s:`Razão H/L = ${fmtDec(ta.vertical_horizontal_ratio*100,2)}%`},
       {l:'Índice Clark-Evans (POIs)', b:'DERIVED', v:fmtDec(ps.clark_evans_R, 4), s:`NN Mediana: ${fmtDec(ps.nearest_neighbor_m.median,1)} m (${fmtDec(ps.median_run_seconds_observed_nn,1)} s)`},
     ].map(k => `<div class="kpi-card"><div class="kpi-label"><span>${k.l}</span>${badgeHtml(k.b)}</div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
@@ -751,7 +765,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
       {label:'1. Caixa Delimitadora (119×94)', val:ta.bbox_area_km2, disp:`${fmtDec(ta.bbox_area_km2,2)} km²`, color:'#4b5b76'},
       {label:'2. Polígono BorderRegion', val:ta.border_region_shoelace_km2, disp:`${fmtDec(ta.border_region_shoelace_km2,2)} km²`, color:'var(--blue)'},
       {label:'3. Terra Seca em BorderRegion', val:ta.dry_land_inside_borders_km2, disp:`${fmtDec(ta.dry_land_inside_borders_km2,2)} km²`, color:'var(--cyan)'},
-      {label:'4. NavMesh Exterior Confirmada', val:ta.confirmed_navmesh_projected_km2, disp:`${fmtDec(ta.confirmed_navmesh_projected_km2,2)} km²`, color:'var(--green)'},
+      {label:'4. Soma de Projeções NAVM', val:ta.confirmed_navmesh_projected_km2, disp:`${fmtDec(ta.confirmed_navmesh_projected_km2,2)} km²`, color:'var(--green)'},
       {label:'5. Terra Seca Declive ≤ 45°', val:ta.walkable_slope_le_45deg_km2, disp:`${fmtDec(ta.walkable_slope_le_45deg_km2,2)} km²`, color:'var(--accent)'},
       {label:'6. Terra Suave Declive ≤ 30°', val:ta.gentle_slope_le_30deg_km2, disp:`${fmtDec(ta.gentle_slope_le_30deg_km2,2)} km²`, color:'#b58945'},
     ], ta.bbox_area_km2);
@@ -1237,7 +1251,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     document.getElementById('quest-kpis').innerHTML = [
       {l:'QUST Totais vs. Com Objetivos', b:'OBSERVED', v:`${fmtInt(qe.quests_by_plugin.reduce((a,b)=>a+b.total_qust_records,0))} / ${fmtInt(qe.quests_by_plugin.reduce((a,b)=>a+b.named_with_objectives,0))}`, s:'Quase 1/3 são filtros internos de sistema'},
       {l:'Arestas de Pré-Requisito (DAG)', b:'DERIVED', v:fmtInt(qe.quest_dependency_graph.prerequisite_edges), s:`Nós conectados: ${fmtInt(qe.quest_dependency_graph.nodes_with_dependencies)}`},
-      {l:'Receitas Conservando Massa', b:'DERIVED', v:`${fmtDec(100*ra.mass_conserving_within_95_105pct/Math.max(1,ra.evaluated_recipes),1)}%`, s:`Apenas ${ra.mass_conserving_within_95_105pct} de ${fmtInt(ra.evaluated_recipes)} receitas COBJ!`},
+      {l:'Receitas com Peso Balanceado', b:'DERIVED', v:`${fmtDec(100*ra.mass_conserving_within_95_105pct/Math.max(1,ra.evaluated_recipes),1)}%`, s:`Apenas ${ra.mass_conserving_within_95_105pct} de ${fmtInt(ra.evaluated_recipes)} receitas COBJ!`},
       {l:'Arquivos de Animação (.HKX)', b:'OBSERVED', v:fmtInt(anim.total_hkx_files), s:`Morphs faciais .TRI: ${fmtInt(anim.facial_morph_tri_files)}`},
     ].map(k => `<div class="kpi-card"><div class="kpi-label"><span>${k.l}</span>${badgeHtml(k.b)}</div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
 
@@ -1267,8 +1281,8 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     const ex = [...(ra.extreme_mass_inflation_examples || []).slice(0, 6), ...(ra.extreme_mass_shrinkage_examples || []).slice(0, 6)];
     document.getElementById('recipes-table').innerHTML = makeTable([
       {key:'out', label:'Produto Criado'},
-      {key:'inm', label:'Massa Insumos', num:true},
-      {key:'outm', label:'Massa Produto', num:true},
+      {key:'inm', label:'Peso Insumos', num:true},
+      {key:'outm', label:'Peso Produto', num:true},
       {key:'rat', label:'Razão Out/In', num:true},
       {key:'va', label:'Δ Valor (g)', num:true},
     ], ex.map(r => ({
@@ -1353,7 +1367,7 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     document.getElementById('verif-kpis').innerHTML = [
       {l:'Confirmadas', b:'Confirmada', v:fmtInt(counts['Confirmada']||0), s:'Batem diretamente com os binários'},
       {l:'Refinadas', b:'Refinada', v:fmtInt(counts['Refinada']||0), s:'Separadas por camada ontológica'},
-      {l:'Corrigidas', b:'Corrigida', v:fmtInt(counts['Corrigida']||0), s:'Estimativas substituídas por medição exata'},
+      {l:'Corrigidas', b:'Corrigida', v:fmtInt(counts['Corrigida']||0), s:'Correções de método, escopo ou definição'},
       {l:'Refutadas', b:'Refutada', v:fmtInt(counts['Refutada']||0), s:'Inconsistentes com os dados reais'},
       {l:'Lacunas Artefato 9 Resolvidas', b:'OBSERVED', v:'7 / 7', s:'100% extraídas localmente'},
     ].map(k => `<div class="kpi-card"><div class="kpi-label"><span>${k.l}</span>${badgeHtml(k.b)}</div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
@@ -1394,20 +1408,25 @@ canvas { background: #090c11; border: 1px solid var(--border); border-radius: 2p
     document.getElementById('agi-benchmarks-table').innerHTML = makeTable([
       {key:'p', label:'Parâmetro de Produção (AGI Forge / Level Design)'},
       {key:'sky', label:'Referência Empírica Medida em Skyrim SE'},
-      {key:'agi', label:'Faixa Analítica Sugerida (Mundo Original AGI)', wrap:true},
+      {key:'agi', label:'Hipótese original e validação futura', wrap:true},
     ], [
-      {p:'Cabana Simples (P10–P90)', sky:'88–174 objetos (mediana 94; ~1,91 obj/m²)', agi:'80–160 objetos visíveis (~30% manipuláveis em sleeping bodies)'},
-      {p:'Casa Comum Habitação (P10–P90)', sky:'110–726 objetos (mediana 225 em 116,7 m²; 1,77 obj/m²)', agi:'150–320 objetos totais (1,5–2,2 obj/m² concentrados junto a paredes/mesas)'},
-      {p:'Taverna / Hospitalidade (P10–P90)', sky:'204–672 objetos (mediana 335 em 272 m²; 44,8% manipuláveis)', agi:'260–500 objetos com ~40% de tableware físico dormindo no solver 6-DOF'},
-      {p:'Ferreiro / Loja Especializada', sky:'Mediana 278–351 objetos (1,83–1,88 obj/m²)', agi:'220–380 objetos com ferramentas a ≤ 2,5 m das estações funcionais'},
-      {p:'Mansão / Palácio Regional', sky:'Mediana 419–661 objetos (340–380 m²)', agi:'400–750 objetos setorizados em 2–3 pavimentos sem telas de carregamento'},
-      {p:'Orçamento Geométrico por Prop/Peça', sky:'Mediana 608 triângulos / NIF principal (P90 = 2.670)', agi:'500–4.000 triângulos/peça com Meshlets/culling AABB + Trim Sheets PBR'},
-      {p:'Reúso Botânico de Dossel', sky:'46 modelos .nif (21 espécies base) → 45.287 instâncias em Tamriel (~984x/nif)', agi:'12–24 modelos base por bioma × variação de escala (±20%) + rotação + shader vento/neve'},
-      {p:'Deduplicação de Texturas no Build', sky:'3,15 GiB desperdiçados em 13.699 .DDS duplicados por SHA-256 + 31,4% RGBA8 brutos', agi:'Deduplicação obrigatória por hash content-addressed no AssetCache + compressão BC7/BC5'},
+      ...S().architecture.interior_categories_summary.filter(r => ['Casas comuns','Tavernas','Cabanas','Mansões'].includes(r.category)).map(r => ({
+        p:r.category, sky:`Mediana ${fmtDec(r.visible_objects.median,1)} referências não técnicas; densidade ${fmtDec(r.objects_per_m2.median,2)} /m² (proxy NAVM)`,
+        agi:'Hipótese: organizar objetos por atividades e identidade local; testar legibilidade, liberdade e custo por cena. Sem quota obrigatória.'})),
+      {p:'Geometria',sky:`Mediana ${fmtDec(S().assets.main_mesh_triangle_distribution.median,0)} triângulos; P90 ${fmtDec(S().assets.main_mesh_triangle_distribution.p90,0)} (caminhos conflitantes excluídos)`,agi:'Comparar variantes originais por distância visual, GPU e memória; definir orçamento pelo protótipo AGI.'},
+      {p:'Texturas',sky:`${fmtInt(S().assets.texture_deduplication.duplicate_files)} duplicatas binárias por hash no conjunto de caminhos`,agi:'Experimentar deduplicação por conteúdo; medir leitura, memória e qualidade. Hash não prova equivalência visual.'},
+      {p:'Aplicações nos 18 domínios',sky:'Evidência e limites em docs/AGI_APPLICATIONS.md',agi:'Hipóteses para experimentos futuros; nenhuma alteração na AGI Engine.'}
     ]);
   }
 
   function renderAll() {
+    const au=S().audit;
+    document.getElementById('recovery-audit').innerHTML=makeTable([{key:'name',label:'Definição'},{key:'value',label:'Valor'}],Object.entries(au).filter(([k,v])=>typeof v==='number').map(([k,v])=>({name:k,value:fmtInt(v)})));
+    document.getElementById('metric-contracts').innerHTML=makeTable([
+      {key:'MetricId',label:'Métrica'},{key:'EpistemicCategory',label:'Classe'},{key:'NumericValue',label:'Valor'},
+      {key:'Unit',label:'Unidade'},{key:'Definition',label:'Definição',wrap:true},{key:'Method',label:'Método',wrap:true},
+      {key:'Source',label:'Fonte',wrap:true},{key:'Limitations',label:'Limitações',wrap:true}
+    ],DATA.observations.filter(o=>o.Scope===currentScope));
     renderOverview();
     renderWorld();
     renderAssets();
@@ -1461,13 +1480,17 @@ def main() -> int:
             # Tamriel terrain cells are identical across official scopes; keep full 11,186 cell map once in official-dlc and reference it if needed
             scopes_payload[sc] = trim_scope_for_dashboard(raw_b, include_map_cells=True)
 
+    if args.scope not in scopes_payload:
+        raise ValueError(f"Dashboard supports these generated scopes: {', '.join(scopes_payload)}")
+    build_documentation(artifacts_dir, docs_dir, scopes_payload)
+
     prov_path = parquet_dir.parent / "manifests" / "provenance_official-dlc.json"
     prov_info = {"install_path": "Steam Skyrim SE", "exe_version": "1.7.104.0", "build_id": "24914197"}
     if prov_path.exists():
         pj = json.loads(prov_path.read_text(encoding="utf-8"))
         inst = pj.get("Installation", {})
         prov_info = {
-            "install_path": inst.get("InstallPath", ""),
+            "install_path": "Instalação local (caminho omitido)",
             "exe_version": inst.get("ExecutableVersion", ""),
             "build_id": inst.get("SteamBuildId", ""),
         }
@@ -1475,11 +1498,13 @@ def main() -> int:
     atlas_payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "provenance": prov_info,
+        "primary_scope": args.scope,
+        "observations": json.loads((artifacts_dir / "metric_observations.json").read_text(encoding="utf-8")),
         "scopes": scopes_payload,
         "verification": verif_res["claims"],
     }
 
-    html_out = HTML_TEMPLATE.replace("__ATLAS_JSON_PAYLOAD__", json.dumps(atlas_payload, ensure_ascii=False, separators=(",", ":")))
+    html_out = HTML_TEMPLATE.replace("__ATLAS_JSON_PAYLOAD__", json.dumps(atlas_payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"))
     out_file = reports_dir / "skyrim_world_archaeology_atlas.html"
     out_file.write_text(html_out, encoding="utf-8")
     print(f"  [report] Generated offline HTML Atlas: {out_file} ({out_file.stat().st_size / 1024:.1f} KiB)")

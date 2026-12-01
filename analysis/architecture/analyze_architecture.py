@@ -435,7 +435,7 @@ def run_architecture_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, sco
 
         # Associated interiors = interiors whose LocationKey is in desc_locs
         s_interiors = []
-        for lk in desc_locs:
+        for lk in sorted(desc_locs):
             s_interiors.extend(int_by_loc.get(lk, []))
 
         purpose_counts: dict[str, int] = defaultdict(int)
@@ -457,7 +457,7 @@ def run_architecture_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, sco
         # Count unique named NPCs placed in any cell belonging to desc_locs (or child worldspace)
         npc_cnt_row = con.execute(f"""
             SELECT
-                COUNT(DISTINCT n.FormKey) FILTER (WHERE n.HasDisplayName AND n.IsUnique AND n.NpcCategory = 'Humanoid') AS named_unique_npcs,
+                COUNT(DISTINCT n.FormKey) FILTER (WHERE n.RecordKind = 'NPC_' AND n.HasDisplayName AND n.IsUnique AND n.NpcCategory = 'Humanoid' AND NOT n.IsRespawn AND NOT n.IsSummonable AND NOT n.IsGhost AND LOWER(COALESCE(c.EditorId,'')) NOT LIKE 'wid%' AND LOWER(COALESCE(c.EditorId,'')) NOT LIKE 'test%') AS named_unique_npcs,
                 COUNT(DISTINCT n.FormKey) FILTER (WHERE n.NpcCategory = 'Humanoid') AS all_humanoid_npcs
             FROM eff_instances i
             JOIN eff_cells c ON i.CellKey = c.FormKey

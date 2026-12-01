@@ -128,7 +128,7 @@ public sealed class SemanticClassifier
 
             case "FLOR":
                 if (ed.Contains("coinpurse") || mp.Contains("coinpurse"))
-                    return new SemanticClassification("Objetos domésticos", "Bolsa de moedas", null, null, "REC_FLOR_COINPURSE", 0.95);
+                    return new SemanticClassification("Economia", "Bolsa de moedas", null, null, "REC_FLOR_COINPURSE", 0.95);
                 if (ed.Contains("clam") || ed.Contains("nest") || ed.Contains("beehive") || ed.Contains("salmon") || ed.Contains("hanging"))
                     return new SemanticClassification("Recursos naturais", "Recurso biológico coletável", null, null, "REC_FLOR_FAUNA_RES", 0.93);
                 return new SemanticClassification("Vegetação", "Flora coletável", null, null, "REC_FLOR", 0.97);
@@ -161,6 +161,12 @@ public sealed class SemanticClassifier
                 return new SemanticClassification("Objetos narrativos", "Ativador interativo", kitFamily, pieceRole, "REC_ACTI_OTHER", 0.80);
 
             case "MISC":
+                if (ed == "gold001")
+                    return new SemanticClassification("Economia", "Moeda", null, null, "REC_MISC_CURRENCY", 1.0);
+                if (ed.StartsWith("bonehuman"))
+                    return new SemanticClassification("Restos biológicos", "Osso humano", null, null, "REC_MISC_BONE", 0.98);
+                if (ed.StartsWith("ruinedbook"))
+                    return new SemanticClassification("Livros e objetos culturais", "Livro arruinado", null, null, "REC_MISC_RUINED_BOOK", 0.98);
                 if (isQuestItem || ed.Contains("claw") || kw.Contains("vendoritemdaedricartifact") || ed.Contains("paragongem") || ed.Contains("barenziah"))
                     return new SemanticClassification("Objetos narrativos", "Item narrativo/chave", null, null, "REC_MISC_NARRATIVE", 0.94);
                 if (kw.Contains("vendoritemsoulgem") || ed.Contains("soulgem"))
@@ -499,6 +505,8 @@ public sealed class SemanticClassifier
             motive = "Knowledge/Serenity";
         }
 
-        return (cat, hasDisplayName || objectiveCount > 0, isRadiant, false, motive);
+        // Structural candidate for a player-facing quest, not proof of reachability
+        // or completion in gameplay. A name alone also occurs on system quests.
+        return (cat, hasDisplayName && objectiveCount > 0 && stageCount > 0, isRadiant, false, motive);
     }
 }

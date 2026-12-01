@@ -21,8 +21,7 @@ public sealed class ReportGenerator
         var reportScript = Path.Combine(_projectRoot, "analysis", "build_dashboard_and_verification.py");
         if (!File.Exists(reportScript))
         {
-            Console.WriteLine($"[report] Report generator script '{reportScript}' not yet present.");
-            return;
+            throw new FileNotFoundException("Report generator is required.", reportScript);
         }
 
         var outDir = Path.Combine(_projectRoot, "reports");

@@ -62,7 +62,7 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
     # Build Quest Dependency Graph via NetworkX (`PrerequisiteQuest` edges)
     q_edges = con.execute("""
         SELECT DISTINCT SourceQuestKey, TargetKey
-        FROM raw_quest_dependencies
+        FROM eff_quest_dependencies
         WHERE DependencyKind = 'PrerequisiteQuest';
     """).fetchall()
     q_edid_map = {
@@ -106,7 +106,7 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
             d.TargetKey AS location_key,
             l.EditorId AS location_edid,
             COUNT(DISTINCT d.SourceQuestKey) AS quest_count
-        FROM raw_quest_dependencies d
+        FROM eff_quest_dependencies d
         LEFT JOIN eff_locations l ON d.TargetKey = l.FormKey
         WHERE d.DependencyKind = 'SpecificLocationAlias'
         GROUP BY 1, 2
@@ -118,15 +118,16 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
     playable_cnt = sum(int(r["playable_quests"]) for r in quest_overview)
     rec.add(
         "quests.playable.count",
-        "Playable Quests Count (Named or Objective-Bearing Non-System QUST)",
+        "Candidate Player-Facing Quests (Name, Objectives and Stages)",
         "quests",
-        "Effective QUST records classified as playable quests (excluding internal dialogue filters, tutorials, and passive Story Manager handlers).",
+        "Effective non-system QUST with name, objectives and stages; structural candidates only.",
         "quests",
         "eff_quests",
-        "HasDisplayName OR ObjectiveCount > 0 excluding system/dialogue filter containers",
+        "HasDisplayName AND ObjectiveCount > 0 AND StageCount > 0; previous system/world-encounter exclusions retained",
         playable_cnt,
-        "Derived",
+        "Inferred",
         numeric_value=playable_cnt,
+        limitations="Not a verified gameplay quest count: scripts, reachability, aliases and completion are not executed; false positives/negatives remain.",
     )
 
     # 2. Economy, Barter Constants, Vendors, and Recipe Mass-Conservation Audit (Section 22)
@@ -172,12 +173,12 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
 
     # Mass & Value Conservation Audit across ALL COBJ recipes!
     obj_wv = {
-        r[0]: (float(r[1] or 0.0), int(r[2] or 0), r[3] or "", r[4] or "")
+        r[0]: (float(r[1]) if r[1] is not None else None, int(r[2] or 0), r[3] or "", r[4] or "")
         for r in con.execute("SELECT FormKey, Weight, GoldValue, EditorId, RecordType FROM eff_base_objects;").fetchall()
     }
     kw_ed = {
         r[0]: (r[1] or r[0])
-        for r in con.execute("SELECT FormKey, EditorId FROM eff_records WHERE RecordType = 'KYWD';").fetchall()
+        for r in con.execute("SELECT FormKey, EditorId FROM eff_records WHERE RecordType IN ('KYWD','Keyword') AND NOT IsDeleted;").fetchall()
     }
     cobj_rows = con.execute("""
         SELECT FormKey, EditorId, BenchKeywordKey, CreatedObjectKey, CreatedCount, IngredientsJson
@@ -187,14 +188,24 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
     recipe_audits = []
     mass_created_gt_inputs = 0
     mass_shrunk_lt_half = 0
+    excluded_tempering = 0
+    excluded_incomplete_or_zero_weight = 0
     for fk, edid, bench_k, out_k, out_cnt, ing_json in cobj_rows:
-        if not out_k or out_k not in obj_wv:
+        # Tempering consumes an already-owned item implicitly. Comparing only
+        # the added ingot against the full item manufactured a false mass gain.
+        bench_ed = kw_ed.get(bench_k or "", "").lower()
+        if (edid or "").lower().startswith("temper") or bench_ed in ("craftingsmithingsharpeningwheel", "craftingsmithingarmortable"):
+            excluded_tempering += 1
+            continue
+        if not out_k or out_k not in obj_wv or obj_wv[out_k][0] is None:
+            excluded_incomplete_or_zero_weight += 1
             continue
         out_w_unit, out_v_unit, out_ed, out_rt = obj_wv[out_k]
         out_w = out_w_unit * max(1, int(out_cnt or 1))
         out_v = out_v_unit * max(1, int(out_cnt or 1))
         ings = json.loads(ing_json or "[]")
-        if not ings:
+        if not ings or any(it.get("item") not in obj_wv or obj_wv[it["item"]][0] is None for it in ings):
+            excluded_incomplete_or_zero_weight += 1
             continue
         in_w = 0.0
         in_v = 0
@@ -204,9 +215,10 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
             if ik in obj_wv:
                 in_w += obj_wv[ik][0] * ic
                 in_v += obj_wv[ik][1] * ic
-        if in_w <= 0 and out_w <= 0:
+        if in_w <= 0:
+            excluded_incomplete_or_zero_weight += 1
             continue
-        mass_ratio = out_w / in_w if in_w > 0 else 999.0
+        mass_ratio = out_w / in_w
         if mass_ratio > 1.05:
             mass_created_gt_inputs += 1
         elif mass_ratio < 0.50:
@@ -224,9 +236,12 @@ def run_quests_economy_audio_analysis(con: duckdb.DuckDBPyConnection, out_dir: P
             "value_added": out_v - in_v,
         })
 
-    ratios_valid = [r["mass_ratio_out_over_in"] for r in recipe_audits if r["mass_ratio_out_over_in"] < 500]
+    ratios_valid = [r["mass_ratio_out_over_in"] for r in recipe_audits]
     result["economy_recipes_audit"] = {
         "evaluated_recipes": len(recipe_audits),
+        "excluded_tempering": excluded_tempering,
+        "excluded_incomplete_or_zero_weight": excluded_incomplete_or_zero_weight,
+        "definition": "Inventory-weight output/input ratio for complete, positive-input crafting recipes; excludes tempering's implicit pre-existing item. Legacy mass keys retained for compatibility; not physical mass.",
         "violates_mass_creation_gt_105pct": mass_created_gt_inputs,
         "violates_mass_loss_lt_50pct": mass_shrunk_lt_half,
         "mass_conserving_within_95_105pct": sum(1 for r in recipe_audits if 0.95 <= r["mass_ratio_out_over_in"] <= 1.05),

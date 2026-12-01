@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -53,6 +54,27 @@ BASE_ARCHIVES = [
     "Skyrim - Shaders.bsa",
 ]
 
+FREE_CC_ARCHIVES = BASE_ARCHIVES + [
+    "_ResourcePack.bsa", "ccBGSSSE001-Fish.bsa", "ccQDRSSE001-SurvivalMode.bsa",
+    "ccBGSSSE037-Curios.bsa", "ccBGSSSE025-AdvDSGS.bsa",
+]
+
+
+def configure_process() -> None:
+    """Also bound direct Python entry points, not only CLI-spawned children."""
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+        os.environ[name] = "2"
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.windll.kernel32
+        kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        kernel.SetPriorityClass.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        kernel.SetPriorityClass(kernel.GetCurrentProcess(), 0x4000)
+
+
+configure_process()
+
 
 def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConnection:
     """Create an in-memory DuckDB connection bounded to 2 threads / 4GB with raw + effective Winning-Override views for `scope`."""
@@ -60,14 +82,14 @@ def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConne
     con.execute("SET threads = 2;")
     con.execute("SET memory_limit = '4GB';")
 
-    plugins = SCOPE_PLUGINS.get(scope, SCOPE_PLUGINS["official-dlc"])
+    if scope not in SCOPE_PLUGINS:
+        raise ValueError(f"Unsupported analytical scope: {scope}")
+    plugins = SCOPE_PLUGINS[scope]
     plugins_sql = ", ".join(f"'{p}'" for p in plugins)
 
-    if scope == "free-cc":
-        archives_filter = "1=1"
-    else:
-        arch_sql = ", ".join(f"'{a}'" for a in BASE_ARCHIVES)
-        archives_filter = f"ArchiveName IN ({arch_sql})"
+    archives = FREE_CC_ARCHIVES if scope == "free-cc" else BASE_ARCHIVES
+    arch_sql = ", ".join(f"'{a}'" for a in archives)
+    archives_filter = f"ArchiveName IN ({arch_sql})"
 
     tables = [
         "records",
@@ -103,7 +125,7 @@ def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConne
     for t in tables:
         t_dir = parquet_dir / t
         if t_dir.exists() and any(t_dir.glob("*.parquet")):
-            glob_path = str(t_dir / "*.parquet").replace("\\", "/")
+            glob_path = str(t_dir / "*.parquet").replace("\\", "/").replace("'", "''")
             con.execute(f"CREATE VIEW raw_{t} AS SELECT * FROM read_parquet('{glob_path}', union_by_name=true);")
 
     # Winning-override effective views strictly restricted to `plugins` in load order, excluding deleted records!
@@ -113,14 +135,22 @@ def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConne
         ).fetchone()[0]
         if not exists:
             return
+        # Resolve tombstones in the complete record census BEFORE looking for a
+        # specialized row. A deleted override can have no specialized payload.
+        eligible = ""
+        if raw_table != "records":
+            eligible = """AND EXISTS (SELECT 1 FROM eff_records r
+                WHERE r.FormKey = t.FormKey AND r.SourcePlugin = t.SourcePlugin
+                AND NOT r.IsDeleted)"""
+        materialization = "TEMP TABLE" if raw_table in ("records", "instances") else "VIEW"
         con.execute(f"""
-            CREATE VIEW {view_name} AS
+            CREATE {materialization} {view_name} AS
             SELECT *
             FROM (
                 SELECT *,
                        ROW_NUMBER() OVER (PARTITION BY {key_col} ORDER BY LoadOrderIndex DESC) AS _rn
-                FROM raw_{raw_table}
-                WHERE SourcePlugin IN ({plugins_sql}) AND {extra_where}
+                FROM raw_{raw_table} t
+                WHERE SourcePlugin IN ({plugins_sql}) AND {extra_where} {eligible}
             )
             WHERE _rn = 1;
         """)
@@ -143,6 +173,44 @@ def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConne
     create_winning_view("eff_quests", "quests")
     create_winning_view("eff_recipes", "recipes")
 
+    # Embedded child collections belong to the winning parent, including when
+    # an override empties a collection. Never union obsolete child rows.
+    for child, parent, key in [
+        ("npc_factions", "eff_npcs", "NpcFormKey"),
+        ("npc_package_links", "eff_npcs", "NpcFormKey"),
+        ("quest_stages", "eff_quests", "QuestFormKey"),
+        ("quest_objectives", "eff_quests", "QuestFormKey"),
+        ("quest_dependencies", "eff_quests", "SourceQuestKey"),
+    ]:
+        if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name=?", [f"raw_{child}"]).fetchone()[0]:
+            # Story Manager bindings are owned by SMQN, not QUST; their owner
+            # provenance was not exported. Exclude them from this effective view.
+            extra = "AND c.DependencyKind <> 'StoryManagerNode'" if child == "quest_dependencies" else ""
+            con.execute(f"""CREATE VIEW eff_{child} AS SELECT c.* FROM raw_{child} c
+                JOIN {parent} p ON c.{key}=p.FormKey AND c.SourcePlugin=p.SourcePlugin {extra}""")
+
+    # Versioned, deterministic corrections over the immutable v0.1 cache.
+    # Equivalent predicates live in SemanticClassifier for future extractions.
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name='eff_base_objects'").fetchone()[0]:
+        con.execute("ALTER VIEW eff_base_objects RENAME TO cached_base_objects")
+        con.execute("""CREATE VIEW eff_base_objects AS SELECT * REPLACE (
+            CASE WHEN SemanticFamily='Marcadores técnicos' THEN false ELSE IsManipulable END AS IsManipulable,
+            CASE WHEN RecordType='MISC' AND lower(coalesce(EditorId,''))='gold001' THEN 'Economia'
+                 WHEN RecordType='MISC' AND lower(coalesce(EditorId,'')) LIKE 'bonehuman%' THEN 'Restos biológicos'
+                 WHEN RecordType='MISC' AND lower(coalesce(EditorId,'')) LIKE 'ruinedbook%' THEN 'Livros e objetos culturais'
+                 WHEN RecordType='FLOR' AND lower(coalesce(EditorId,'') || coalesce(ModelPath,'')) LIKE '%coinpurse%' THEN 'Economia'
+                 ELSE SemanticFamily END AS SemanticFamily,
+            CASE WHEN RecordType='MISC' AND lower(coalesce(EditorId,''))='gold001' THEN 'Moeda'
+                 WHEN RecordType='MISC' AND lower(coalesce(EditorId,'')) LIKE 'bonehuman%' THEN 'Osso humano'
+                 WHEN RecordType='MISC' AND lower(coalesce(EditorId,'')) LIKE 'ruinedbook%' THEN 'Livro arruinado'
+                 ELSE SemanticSubfamily END AS SemanticSubfamily
+        ) FROM cached_base_objects""")
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name='eff_quests'").fetchone()[0]:
+        con.execute("ALTER VIEW eff_quests RENAME TO cached_quests")
+        con.execute("""CREATE VIEW eff_quests AS SELECT * REPLACE (
+            IsPlayableQuest AND HasDisplayName AND ObjectiveCount>0 AND StageCount>0 AS IsPlayableQuest
+        ) FROM cached_quests""")
+
     # Terrain samples scoped to winning plugin per cell
     if con.execute("SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'raw_terrain_samples';").fetchone()[0]:
         con.execute(f"""
@@ -163,24 +231,37 @@ def connect_parquet_views(parquet_dir: Path, scope: str) -> duckdb.DuckDBPyConne
     if con.execute("SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'raw_archive_files';").fetchone()[0]:
         con.execute(f"CREATE VIEW eff_archive_files AS SELECT * FROM raw_archive_files WHERE {archives_filter};")
     if con.execute("SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'raw_meshes';").fetchone()[0]:
-        arch_where = "1=1" if scope == "free-cc" else f"SourceArchive IN ({', '.join(repr(a) for a in BASE_ARCHIVES)})"
+        arch_where = f"SourceArchive IN ({arch_sql})"
         con.execute(f"""
             CREATE VIEW eff_meshes AS
             SELECT * FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY MeshPath ORDER BY SourceArchive DESC) AS _rn
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY MeshPath ORDER BY SourceArchive DESC) AS _rn,
+                    COUNT(DISTINCT Sha256Hash) OVER (PARTITION BY MeshPath) > 1 AS ArchiveConflict
                 FROM raw_meshes WHERE {arch_where}
             ) WHERE _rn = 1;
         """)
     if con.execute("SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'raw_textures';").fetchone()[0]:
-        arch_where = "1=1" if scope == "free-cc" else f"SourceArchive IN ({', '.join(repr(a) for a in BASE_ARCHIVES)})"
+        arch_where = f"SourceArchive IN ({arch_sql})"
         con.execute(f"""
             CREATE VIEW eff_textures AS
             SELECT * FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY TexturePath ORDER BY SourceArchive DESC) AS _rn
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY TexturePath ORDER BY SourceArchive DESC) AS _rn,
+                    COUNT(DISTINCT Sha256Hash) OVER (PARTITION BY TexturePath) > 1 AS ArchiveConflict
                 FROM raw_textures WHERE {arch_where}
             ) WHERE _rn = 1;
         """)
 
+    # Asset views above are representatives of distinct paths, NOT proven runtime
+    # winners: archive priority / loose files were not captured. Expose conflicts.
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name='raw_asset_dependencies'").fetchone()[0]:
+        con.execute("""CREATE VIEW eff_asset_dependencies AS
+            SELECT d.* FROM raw_asset_dependencies d JOIN eff_base_objects b
+              ON d.SourceId=b.FormKey AND d.SourcePluginOrArchive=b.SourcePlugin
+              WHERE d.SourceKind='record_to_mesh'
+            UNION ALL
+            SELECT d.* FROM raw_asset_dependencies d JOIN eff_meshes m
+              ON d.SourceId=m.MeshPath AND d.SourcePluginOrArchive=m.SourceArchive
+              WHERE d.SourceKind='mesh_to_texture' AND NOT m.ArchiveConflict""")
     return con
 
 
@@ -190,15 +271,21 @@ def query_records(con: duckdb.DuckDBPyConnection, sql: str) -> list[dict[str, An
 
 def query_to_parquet(con: duckdb.DuckDBPyConnection, sql: str, out_path: Path) -> list[dict[str, Any]]:
     tbl = con.execute(sql).fetch_arrow_table()
-    if tbl.num_rows > 0:
-        pq.write_table(tbl, out_path, compression="zstd")
+    export = tbl
+    if out_path.parent.name in SCOPE_PLUGINS:
+        export = tbl.append_column("Scope", pa.array([out_path.parent.name] * tbl.num_rows, type=pa.string()))
+    pq.write_table(export, out_path, compression="zstd")
     return tbl.to_pylist()
 
 
 def write_parquet_rows(rows: list[dict[str, Any]], out_path: Path) -> None:
     if not rows:
+        if out_path.exists():
+            out_path.unlink()
         return
     tbl = pa.Table.from_pylist(rows)
+    if out_path.parent.name in SCOPE_PLUGINS:
+        tbl = tbl.append_column("Scope", pa.array([out_path.parent.name] * tbl.num_rows))
     pq.write_table(tbl, out_path, compression="zstd")
 
 
@@ -252,7 +339,7 @@ class ObservationRecorder:
         text_value: str | None = None,
         formula: str | None = None,
         exclusions: str = "Excludes deleted records; overrides resolved by load order.",
-        limitations: str = "Static ESM/BSA inspection.",
+        limitations: str = "Static ESM/BSA metadata. Not observed gameplay; semantic families and biological/interior categories are deterministic naming/keyword inferences. See METRIC_DEFINITIONS.md for group-specific limitations.",
         distribution: dict[str, Any] | None = None,
     ) -> None:
         self.items.append({

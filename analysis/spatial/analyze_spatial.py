@@ -144,8 +144,8 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
         walkable_45_km2 = float(np.sum(dry_in_border & (slope_arr <= 45.0)) * sample_area_km2)
         gentle_30_km2 = float(np.sum(dry_in_border & (slope_arr <= 30.0)) * sample_area_km2)
 
-        width_km = round(119 * CELL_M / 1000.0, 3)
-        height_km = round(94 * CELL_M / 1000.0, 3)
+        width_km = round(tam_row["span_x_cells"] * CELL_M / 1000.0, 3)
+        height_km = round(tam_row["span_y_cells"] * CELL_M / 1000.0, 3)
         exact_cell_max_asl = float(tam_row["max_elev_asl_m"]) if tam_row else float(np.max(z_arr - SEA_LEVEL_M))
 
         summit_ref_z = con.execute(f"""
@@ -155,8 +155,8 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
         summit_ref_asl_m = round(float(summit_ref_z - SEA_LEVEL_M), 2) if summit_ref_z is not None else exact_cell_max_asl
 
         tamriel_areas = {
-            "grid_cells_x": 119,
-            "grid_cells_y": 94,
+            "grid_cells_x": tam_row["span_x_cells"],
+            "grid_cells_y": tam_row["span_y_cells"],
             "total_grid_cells": int(tam_row["land_cells"]) if tam_row else 0,
             "width_ew_km": width_km,
             "height_ns_km": height_km,
@@ -208,19 +208,20 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
 
         rec.add(
             "world.tamriel.border_dry_walkable_km2",
-            "Playable Dry Walkable Area Inside Tamriel BorderRegion (Slope <= 45 deg)",
+            "Estimated Dry Terrain Area Inside Tamriel BorderRegion (Slope <= 45 deg)",
             "world",
             "Dry land area inside Tamriel BorderRegion polygon with terrain slope <= 45 degrees.",
             "km^2",
             "Skyrim.esm REGN BorderRegion + LAND VHGT",
             "Ray-cast point-in-polygon over 14.63m DEM grid + finite-difference slope filter",
             int(np.sum(in_border)),
-            "Derived",
+            "Estimated",
             numeric_value=tamriel_areas["walkable_slope_le_45deg_km2"],
+            limitations="Sample-weighted terrain proxy; no obstacle, connectivity, collision or gameplay reachability test; no quantified error bound.",
         )
         rec.add(
             "world.tamriel.navmesh_confirmed_km2",
-            "Confirmed Exterior NavMesh Projected Area in Tamriel",
+            "Sum of Exterior NavMesh Triangle Projections in Tamriel",
             "world",
             "Horizontal projected area summed over all exterior NAVM triangles in Tamriel.",
             "km^2",
@@ -229,7 +230,7 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
             int(tam_row["navmesh_triangles"]) if tam_row else 0,
             "Derived",
             numeric_value=tamriel_areas["confirmed_navmesh_projected_km2"],
-            limitations="Excludes child worldspaces of the 5 walled cities and steep rock faces traversable only by jumping.",
+            limitations="Sum, not planar union: overlaps and stacked surfaces may count multiple times. Excludes child worldspaces. Not a playable land-area measurement.",
         )
 
     sol_cells = query_records(con, f"""
@@ -253,6 +254,24 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
             s0["dry_span_ns_km"] = round(ns_km, 3)
             s0["dry_bbox_km2"] = round(ew_km * ns_km, 3)
         result["solstheim_dimensions"] = s0
+        # The full worldspace contains distant background terrain. Report its
+        # dry area separately from the REGN boundary; neither proves playability.
+        borders = con.execute(f"SELECT PolygonsJson, TotalAreaKm2 FROM eff_regions WHERE WorldspaceKey='{SOLSTHEIM_KEY}' AND IsBorderRegion").fetchall()
+        samples = con.execute(f"SELECT XM,YM,IsSubmerged FROM eff_terrain_samples WHERE WorldspaceKey='{SOLSTHEIM_KEY}'").fetchnumpy()
+        polygons = [poly for js, _ in borders for poly in json.loads(js or '[]')]
+        s0["border_region_shoelace_km2"] = round(sum(float(a) for _, a in borders), 6) if polygons else None
+        s0["dry_land_inside_borders_km2"] = None
+        s0["playable_land_area_km2"] = None
+        if polygons and len(samples["XM"]):
+            inside = points_in_polygons(np.column_stack((samples["XM"], samples["YM"])), polygons)
+            sample_weight = s0["total_land_cells"] * CELL_M**2 / len(inside) / 1e6
+            s0["dry_land_inside_borders_km2"] = round(float(np.sum(inside & ~np.asarray(samples["IsSubmerged"], dtype=bool))) * sample_weight, 6)
+        rec.add("world.solstheim.border_dry_km2", "Estimated dry terrain inside Solstheim BorderRegion", "world",
+                "Dry samples inside the extracted REGN polygon, weighted by LAND area/sample count; excludes distant worldspace land.",
+                "km^2", "eff_regions + eff_terrain_samples", "Point-in-polygon and local water-level mask", len(samples["XM"]),
+                "Estimated" if s0["dry_land_inside_borders_km2"] is not None else "Unavailable",
+                numeric_value=s0["dry_land_inside_borders_km2"],
+                limitations="REGN is a static boundary, not proof of accessible island extent; sampling bias/edge error not quantified; local water heights honored.")
 
     # 2. Fast-travel Map Markers & POI Spatial Statistics
     result["map_markers_by_plugin"] = query_records(con, """
@@ -323,6 +342,7 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
             "poisson_expected_nn_m": round(poisson_expected_m, 2),
             "clark_evans_R": round(clark_evans_r, 4),
             "pattern_interpretation": "Clustered along corridors/valleys" if clark_evans_r < 0.95 else ("Dispersed/Regular" if clark_evans_r > 1.05 else "Near-Poisson"),
+            "limitations": "Descriptive index only; no edge correction, significance test or inhomogeneous null model. All active Tamriel markers use sampled border area as reference; not evidence of intentional design or causal effects.",
             "mean_run_seconds_observed_nn": round(float(np.mean(nn_dists)) / 5.29, 2),
             "median_run_seconds_observed_nn": round(float(np.median(nn_dists)) / 5.29, 2),
             "ripley_L_minus_r": ripley,
@@ -345,6 +365,7 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
             "Derived",
             numeric_value=clark_evans_r,
             formula="R = mean(r_NN) / (1 / (2 * sqrt(N / A)))",
+            limitations="No edge correction/significance test; reference border area and full Tamriel marker set have different supports. No causal or designer-intent inference.",
         )
 
     # 3. Canonical Capitals & Villages: Euclidean vs Road Network Tortuosity + Delaunay
@@ -463,14 +484,15 @@ def run_spatial_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope: s
             "world.routes.mean_tortuosity",
             "Mean Road Network Tortuosity Ratio Across Inter-Settlement Routes",
             "world",
-            "Ratio of 3D NavMesh Preferred-Path weighted shortest route distance to 2D Euclidean distance across 14 major Skyrim routes.",
+            "Ratio of a heuristic 8-neighbor LAND cell route to 2D distance between manually chosen settlement cells.",
             "ratio",
             "eff_navmeshes (Preferred flag) + eff_terrain_cells",
             "Dijkstra shortest path over 8-connected Preferred-Path weighted terrain graph",
             len(route_metrics),
-            "Derived",
+            "Estimated",
             numeric_value=mean_tort,
             formula="tau = L_path_3D / D_euclid_2D",
+            limitations="Cell centers and heuristic penalties; not a path on NAVM triangle adjacency or observed traversal. LOS uses cell mean elevations at 58.52 m, not the 14.63 m terrain samples; omits meshes, vegetation, weather and camera.",
         )
 
     other_8 = ["Solitude", "Windhelm", "Riften", "Markarth", "Falkreath", "Dawnstar", "Morthal", "Winterhold"]

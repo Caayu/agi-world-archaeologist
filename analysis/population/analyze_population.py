@@ -63,10 +63,7 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
                 n.IsProtected AS is_protected,
                 n.PackageCount AS package_count,
                 n.CrimeFactionKey AS crime_faction_key,
-                ANY_VALUE(c.FormKey) AS sample_cell_key,
-                ANY_VALUE(c.EditorId) AS sample_cell_edid,
-                ANY_VALUE(c.WorldspaceKey) AS sample_ws_key,
-                ANY_VALUE(c.LocationKey) AS sample_loc_key,
+                LIST(DISTINCT struct_pack(loc := c.LocationKey, ws := c.WorldspaceKey)) AS placements,
                 BOOL_OR(c.OriginPlugin = 'Dragonborn.esm' OR c.WorldspaceKey = 'Dragonborn.esm:000800' OR LOWER(COALESCE(c.EditorId,'')) LIKE 'dlc2%') AS in_solstheim
             FROM eff_instances i
             JOIN eff_npcs n ON i.BaseFormKey = n.FormKey
@@ -129,7 +126,7 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
         r[0]
         for r in con.execute("""
             SELECT DISTINCT l.NpcFormKey
-            FROM raw_npc_package_links l
+            FROM eff_npc_package_links l
             JOIN eff_packages p ON l.PackageFormKey = p.FormKey
             WHERE p.PackageCategory = 'Sono' OR LOWER(COALESCE(p.EditorId,'')) LIKE '%sleep%';
         """).fetchall()
@@ -138,7 +135,7 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
         r[0] for r in con.execute("SELECT DISTINCT OwnerKey FROM eff_cells WHERE IsInterior = true AND OwnerKey IS NOT NULL;").fetchall()
     }
     npc_fac_map: dict[str, set[str]] = defaultdict(set)
-    for nfk, ffk in con.execute("SELECT DISTINCT NpcFormKey, FactionFormKey FROM raw_npc_factions;").fetchall():
+    for nfk, ffk in con.execute("SELECT DISTINCT NpcFormKey, FactionFormKey FROM eff_npc_factions;").fetchall():
         npc_fac_map[nfk].add(ffk)
 
     total_named = len(placed_named)
@@ -161,11 +158,12 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
 
     for p in mainland_named:
         race_counts_mainland[p["race_edid"] or "Unknown"] += 1
-        cap = resolve_capital(p["sample_loc_key"], p["sample_ws_key"])
-        if cap:
+        caps = {resolve_capital(place["loc"], place["ws"]) for place in p["placements"]} - {None}
+        p["capitals"] = sorted(caps)
+        for cap in caps:
             capital_counts[cap] += 1
 
-    in_9_capitals = sum(capital_counts.values())
+    in_9_capitals = sum(bool(p.get("capitals")) for p in mainland_named)
     cap_share_pct = round(100.0 * in_9_capitals / max(1, len(mainland_named)), 2)
 
     result["named_population_census"] = {
@@ -174,6 +172,8 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
         "solstheim_count": len(solstheim_named),
         "in_9_hold_capitals_count": in_9_capitals,
         "in_9_hold_capitals_pct_of_mainland": cap_share_pct,
+        "capital_membership_definition": "Distinct qualifying NPC definitions per capital over ALL active placements; multiple capitals may overlap; union used for concentration.",
+        "multi_capital_npcs": sum(len(p.get("capitals", [])) > 1 for p in mainland_named),
         "capital_breakdown": {k: capital_counts[k] for k in sorted(capital_counts, key=lambda x: -capital_counts[x])},
         "with_identifiable_home_or_sleep_routine": housed_or_bed_count,
         "with_home_or_sleep_pct": round(100.0 * housed_or_bed_count / max(1, total_named), 2),
@@ -244,7 +244,7 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
     result["ai_packages_by_category"] = query_records(con, """
         WITH pkg_use AS (
             SELECT PackageFormKey, COUNT(DISTINCT NpcFormKey) AS npc_users
-            FROM raw_npc_package_links
+            FROM eff_npc_package_links
             GROUP BY PackageFormKey
         )
         SELECT
@@ -267,14 +267,14 @@ def run_population_analysis(con: duckdb.DuckDBPyConnection, out_dir: Path, scope
             p.ScheduleDurationMinutes,
             COUNT(l.NpcFormKey) AS bindings
         FROM eff_packages p
-        LEFT JOIN raw_npc_package_links l ON p.FormKey = l.PackageFormKey
+        LEFT JOIN eff_npc_package_links l ON p.FormKey = l.PackageFormKey
         WHERE p.IsScheduled = true AND p.ScheduleHour BETWEEN 0 AND 23
         GROUP BY 1, 2, 3;
     """).fetchall()
 
     hourly: list[dict[str, Any]] = [{"hour": h, "Sono": 0, "Trabalho": 0, "Alimentação": 0, "Comércio": 0, "Sandbox": 0, "Patrulha": 0, "Social_Lazer": 0} for h in range(24)]
     for cat, sh, dur_min, binds in sched_rows:
-        w = max(1, int(binds))
+        w = int(binds)
         dur_h = max(1, min(24, int(round((dur_min or 60) / 60.0))))
         bucket = (
             "Sono" if cat == "Sono" else

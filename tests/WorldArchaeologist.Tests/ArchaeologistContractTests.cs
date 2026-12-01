@@ -15,6 +15,29 @@ namespace WorldArchaeologist.Tests;
 
 public sealed class ArchaeologistContractTests
 {
+    [Theory]
+    [InlineData("Gold001", "Economia", "Moeda")]
+    [InlineData("BoneHumanSkullFull", "Restos biológicos", "Osso humano")]
+    [InlineData("RuinedBook02", "Livros e objetos culturais", "Livro arruinado")]
+    [InlineData("BasicTankard01", "Objetos domésticos", "Caneca/Copo")]
+    public void MiscClassification_SeparatesCurrencyBonesBooksAndTableware(string ed, string family, string subfamily)
+    {
+        var result = new SemanticClassifier().ClassifyObject("Synthetic.esm:000001", "MISC", ed, null, "", null, false);
+        Assert.Equal(family, result.Family);
+        Assert.Equal(subfamily, result.Subfamily);
+    }
+
+    [Theory]
+    [InlineData(true, 0, 0, false)]
+    [InlineData(true, 3, 0, false)]
+    [InlineData(false, 3, 2, false)]
+    [InlineData(true, 3, 2, true)]
+    public void QuestCandidate_RequiresNameStagesAndObjectives(bool named, int stages, int objectives, bool expected)
+    {
+        var result = SemanticClassifier.ClassifyQuest("MSExample", named, "Misc", stages, objectives, true, null);
+        Assert.Equal(expected, result.IsPlayable);
+    }
+
     [Fact]
     public void SkyrimUnits_ExactCreationEngineScale_MatchesYardAndFootCalibration()
     {
@@ -195,6 +218,9 @@ public sealed class ArchaeologistContractTests
             sword.Data = new WeaponData { AnimationType = WeaponAnimationType.OneHandSword };
             sword.Model = new Model { File = @"Weapons\Iron\LongSword.nif" };
 
+            var effect = baseMod.MoveableStatics.AddNew("FXMistRegression");
+            effect.Model = new Model { File = @"Effects\Mist.nif" };
+
             var deletedMisc = baseMod.MiscItems.AddNew("SynObsoleteCup");
             deletedMisc.Weight = 1.0f;
             deletedMisc.Value = 2;
@@ -259,6 +285,8 @@ public sealed class ArchaeologistContractTests
             var extractor = new SkyrimPluginExtractor(db, new SemanticClassifier());
             await extractor.ExtractPluginsAsync(dataDir, ["SyntheticBase.esm", "SyntheticPatch.esp"], reuseCache: true);
             db.MaterializeParquetTables();
+
+            Assert.False(db.ExecuteScalar<bool>("SELECT IsManipulable FROM base_objects WHERE EditorId='FXMistRegression';"));
 
             // Verify override separation: never count an override as a new origin definition!
             var originWeaps = db.ExecuteScalar<long>("SELECT COUNT(*) FROM records WHERE RecordType = 'WEAP' AND IsOriginDefinition = true;");

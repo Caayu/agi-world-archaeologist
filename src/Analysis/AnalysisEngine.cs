@@ -24,8 +24,7 @@ public sealed class AnalysisEngine
         var runnerScript = Path.Combine(_projectRoot, "analysis", "run_analysis.py");
         if (!File.Exists(runnerScript))
         {
-            Console.WriteLine($"[analysis] Domain '{domain}' queued; Python scientific runner '{runnerScript}' not yet generated.");
-            return;
+            throw new FileNotFoundException("Scientific analysis runner is required.", runnerScript);
         }
 
         // Close or flush connection before Python opens DuckDB read-write, or run Python read-only over Parquet + write JSON/Parquet results!

@@ -1,6 +1,6 @@
 [project]
 name = "agi-world-archaeologist-analysis"
-version = "0.1.0"
+version = "0.1.1"
 description = "Complementary spatial, topological, and statistical analysis suite for AGI Research — World Archaeologist v0.1"
 requires-python = "==3.12.*"
 dependencies = [

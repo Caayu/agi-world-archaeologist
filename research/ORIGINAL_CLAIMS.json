@@ -1,0 +1,156 @@
+[
+  {
+    "claim_id": "C01",
+    "claim_title": "Registros em Skyrim.esm (920.184 alegados)",
+    "claimed_value": "920.184 registros",
+    "original_scope": "Skyrim.esm (SSE)",
+    "artifact_section": "Metodologia / Artefato 8 / Artefato 9.1"
+  },
+  {
+    "claim_id": "C02",
+    "claim_title": "Registros nas Expansões e Update.esm",
+    "claimed_value": "Update ~17.216–17.403; Dawnguard ~98.676; HearthFires ~17.830; Dragonborn ~214.498",
+    "original_scope": "Logs de limpeza xEdit (SSE)",
+    "artifact_section": "Metodologia / Artefato 8 / Artefato 9.1"
+  },
+  {
+    "claim_id": "C03",
+    "claim_title": "Catálogo de Malhas .nif (21.866 totais / 18.708 não-FaceGen / 791 LOD)",
+    "claimed_value": "21.866 .nif totais (dentre 42.418 arq. em Meshes), 3.158 FaceGen, 18.708 não-FaceGen, 791 LOD",
+    "original_scope": "SSE 1.5.97 (Meshes BSAs)",
+    "artifact_section": "Seção 1.1 / Artefato 8 / Artefato 9.3"
+  },
+  {
+    "claim_id": "C04",
+    "claim_title": "Armazenamento e Compressão BC3/BC7 de Texturas .dds (7,19 GB alegados)",
+    "claimed_value": "7,19 GB nos archives .bsa de texturas SSE, comprimidas em BC3/DXT5 ou BC7",
+    "original_scope": "SSE 1.5.97 Textures BSAs",
+    "artifact_section": "Seção 1.1 & 5.1 / Artefato 8 / Artefato 9.4"
+  },
+  {
+    "claim_id": "C05",
+    "claim_title": "Grade de Células e Caixa Delimitadora de Tamriel (119 × 94 = 11.186; 38,31 km²)",
+    "claimed_value": "119 × 94 células = 11.186 células (6,964 × 5,501 km = 38,31 km²)",
+    "original_scope": "Tamriel (Skyrim.esm)",
+    "artifact_section": "Seção 2.1 / Artefato 8"
+  },
+  {
+    "claim_id": "C06",
+    "claim_title": "Área Efetivamente Caminhável de Tamriel (15,4 a 28,0 km² estimados)",
+    "claimed_value": "Estimativa comunitária ampla entre 15,4 e 28,0 km² (com 28,0 km² usado nos cálculos de POI)",
+    "original_scope": "Tamriel (estimativa comunitária)",
+    "artifact_section": "Seção 2.1 & 2.4 / Artefato 9.6"
+  },
+  {
+    "claim_id": "C07",
+    "claim_title": "Altitude Máxima da Garganta do Mundo e Razão Vertical/Horizontal (762,7–765,8 m; 0,110)",
+    "claimed_value": "Z = -14.000 a +39.380..39.600 GU (762,7–765,8 m acima do mar; razão H/L = 0,110)",
+    "original_scope": "Tamriel (Skyrim.esm)",
+    "artifact_section": "Seção 2.2 / Artefato 8 / Artefato 9.6"
+  },
+  {
+    "claim_id": "C08",
+    "claim_title": "Dimensões da Ilha de Solstheim em Dragonborn (1,206 × 1,054 km = 1,27 km² alegados)",
+    "claimed_value": "1,206 km × 1,054 km (caixa delimitadora de 1,27 km²)",
+    "original_scope": "Dragonborn.esm (DLC2SolstheimWorld)",
+    "artifact_section": "Seção 2.1 / Artefato 8"
+  },
+  {
+    "claim_id": "C09",
+    "claim_title": "Anel Radial de Capitais em Torno de Whiterun e Distâncias Urbanas",
+    "claimed_value": "Média 1,93 km (mediana 1,92 km); Solitude–Morthal = 0,65 km; Markarth–Riften = 5,10 km",
+    "original_scope": "Tamriel (9 Capitais)",
+    "artifact_section": "Seção 2.2 / Artefato 8 / Artefato 9.6"
+  },
+  {
+    "claim_id": "C10",
+    "claim_title": "Aproximação de Poisson e 'Regra dos 40 Segundos' entre POIs",
+    "claimed_value": "Processo 2D de Poisson com r_NN = 142,9 m (27,0 s correndo) em 28 km²; 343 marcadores no jogo base",
+    "original_scope": "Tamriel (MapMarkers)",
+    "artifact_section": "Seção 2.3 & 2.4 / Seção 10"
+  },
+  {
+    "claim_id": "C11",
+    "claim_title": "45.543 Instâncias de Árvores e 21 Modelos Base",
+    "claimed_value": "45.543 instâncias de árvores no continente geradas por 21 modelos base",
+    "original_scope": "Skyrim.esm (Tamriel)",
+    "artifact_section": "Seção 1.1 & 1.2 / Artefato 8"
+  },
+  {
+    "claim_id": "C12",
+    "claim_title": "911 Veios Metálicos Externos, 85 Argila, 57 Pedreiras e 29 Colmeias",
+    "claimed_value": "911 veios externos (542 Ferro, 162 Corundum, 66 Prata, 42 Orichalcum, 40 Ouro, 35 Quicksilver, 20 Moonstone, 2 Ébano, 2 Malaquita), 85 Argila, 57 Pedreiras, 29 Colmeias",
+    "original_scope": "MapGenie (Tamriel SSE)",
+    "artifact_section": "Seção 1.2 & 2.3 / Artefato 8"
+  },
+  {
+    "claim_id": "C13",
+    "claim_title": "Tankard Como Item Miscelâneo Mais Abundante do Jogo",
+    "claimed_value": "Tankard apontado por autores de mods como o item MISC mais abundante de Skyrim",
+    "original_scope": "Skyrim SSE",
+    "artifact_section": "Seção 1.2 / Artefato 1"
+  },
+  {
+    "claim_id": "C14",
+    "claim_title": "Catálogo de Armas, Munições, Armaduras, Consumíveis, Ingredientes e Livros",
+    "claimed_value": "Nukes & Dragons (SSE/AE): 369 armas, 46 munições, 850 armaduras, 456 consumíveis, 188 ingredientes (93 base, 5 DG, 2 HF, 11 DB, 77 CC), ~820 livros (90 skill, 93 tomos)",
+    "original_scope": "Bases web Nukes & Dragons / UESP",
+    "artifact_section": "Seção 1.2 / Artefato 8"
+  },
+  {
+    "claim_id": "C15",
+    "claim_title": "População de NPCs Nomeados (983 c/ DLCs, 894 continente, 57,3% nas 9 capitais, ~47% Nords)",
+    "claimed_value": "983 NPCs nomeados (894 continente + 89 Solstheim; UESP: 1.016 base); 57,3% nas 9 capitais; ~47% Nords",
+    "original_scope": "Fiction Horizon / UESP",
+    "artifact_section": "Seção 6.1 / Artefato 8 / Artefato 9.5"
+  },
+  {
+    "claim_id": "C16",
+    "claim_title": "Pacotes da Radiant AI (~6.000 pacotes, ~25% agendados por horário)",
+    "claimed_value": "~6.000 pacotes modulares em Skyrim, sendo ~25% agendados por hora/dia",
+    "original_scope": "Skyrim base (ensaio técnico Radiant AI)",
+    "artifact_section": "Seção 6.3 / Artefato 8 / Artefato 9.5"
+  },
+  {
+    "claim_id": "C17",
+    "claim_title": "Missões Nomeadas (~273 base, 22 Dawnguard, ~60 Dragonborn) e 95 World Encounters",
+    "claimed_value": "~273 missões nomeadas no jogo base, 22 em Dawnguard, ~60 em Dragonborn e 95 Encontros de Mundo base",
+    "original_scope": "Guias comunitários / UESP",
+    "artifact_section": "Seção 7.1 / Artefato 8 / Artefato 9.7"
+  },
+  {
+    "claim_id": "C18",
+    "claim_title": "Anatomia da Mansão Hjerim (28 contêineres, 17 suportes de armas, 3 manequins, 5 estantes)",
+    "claimed_value": "Hjerim equipada com 28 contêineres, 17 suportes de armas, 3 manequins e 5 estantes",
+    "original_scope": "Guias de propriedades de Skyrim",
+    "artifact_section": "Seção 4.3 / Seção 12"
+  },
+  {
+    "claim_id": "C19",
+    "claim_title": "Fórmulas Econômicas GMST (fBarterMax = 3,3; fBarterMin = 2,0; Respawn 10/30 dias) e Quebra de Massa",
+    "claimed_value": "fBarterMax = 3,3; fBarterMin = 2,0; respawn 10/30 dias (240/720h); violação severa de conservação de massa nas receitas",
+    "original_scope": "Skyrim.esm + DLCs",
+    "artifact_section": "Seção 8.1 & 8.3 / Artefato 8"
+  },
+  {
+    "claim_id": "C20",
+    "claim_title": "Vento Unidirecional em Climas WTHR e >60.000 Linhas de Áudio de Voz",
+    "claimed_value": "Vento sopra sempre na mesma direção fixa; >70 dubladores e >60.000 linhas gravadas",
+    "original_scope": "Skyrim SE (WTHR / Voices BSA)",
+    "artifact_section": "Seção 6.1 & 11 / Artefato 8"
+  },
+  {
+    "claim_id": "C21",
+    "claim_title": "Masmorras (~300+ dungeons) e Topologia de Atalhos (Loopback)",
+    "claimed_value": "Mais de 300 masmorras construídas por ~10 level designers usando kits modulares e retornos rápidos",
+    "original_scope": "GDC 2013 / MapGenie",
+    "artifact_section": "Seção 2.3 & 4.1 / Seção 21"
+  },
+  {
+    "claim_id": "C22",
+    "claim_title": "Impacto Psicológico Subjetivo (SDT/PENS, Place Illusion e Fadiga Artística na AGI Engine)",
+    "claimed_value": "Faixas recomendadas para AGI Engine (Td = 35–55s, Ma = 90–120s, H/L = 0,08–0,12, 3.000–4.500 malhas PBR)",
+    "original_scope": "Modelo Matemático da Pesquisa (Seção 13)",
+    "artifact_section": "Seção 9 & 13 / Seção 27"
+  }
+]

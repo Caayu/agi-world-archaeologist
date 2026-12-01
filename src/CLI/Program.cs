@@ -68,7 +68,7 @@ public static class Program
         if (command == "discover")
         {
             var inst = SkyrimInstallationDiscoverer.Discover(config.GameDirectory, config.ComputeBsaFullSha256);
-            Console.WriteLine("=== AGI Research — World Archaeologist v0.1 | Installation Discovery ===");
+            Console.WriteLine("=== AGI Research — World Archaeologist v0.1.1 | Installation Discovery ===");
             Console.WriteLine($"Installation ID   : {inst.InstallationId}");
             Console.WriteLine($"Discovery Source  : {inst.DiscoverySource}");
             Console.WriteLine($"Install Path      : {inst.InstallPath}");
@@ -200,6 +200,7 @@ public static class Program
             db.InitializeSchema(schemaPath);
             var gen = new ReportGenerator(db, projectRoot);
             await gen.GenerateAllReportsAsync(scope, runId);
+            IngestAnalyticalOutputsIntoDuckDb(db, projectRoot);
             IngestVerificationClaimsIntoDuckDb(db, projectRoot);
             sw.Stop();
             Console.WriteLine($"=== Reports & Dashboard generated in {sw.Elapsed.TotalSeconds:F2}s ===");
@@ -208,9 +209,24 @@ public static class Program
 
         if (command == "validate")
         {
-            using var db = new AnalyticalDatabase(dbPath, parquetDir, config.DuckDbThreads, config.DuckDbMemoryLimit);
-            db.InitializeSchema(schemaPath);
-            return RunValidationChecks(db, projectRoot);
+            using (var db = new AnalyticalDatabase(dbPath, parquetDir, config.DuckDbThreads, config.DuckDbMemoryLimit))
+            {
+                db.InitializeSchema(schemaPath);
+                var status = RunValidationChecks(db, projectRoot);
+                if (status != 0) return status;
+            }
+            var psi = new ProcessStartInfo
+            {
+                FileName = Path.Combine(projectRoot, ".venv", "Scripts", "python.exe"),
+                WorkingDirectory = projectRoot,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            psi.ArgumentList.Add(Path.Combine(projectRoot, "analysis", "validate_outputs.py"));
+            using var validation = Process.Start(psi) ?? throw new InvalidOperationException("Could not start cross-artifact validation.");
+            try { validation.PriorityClass = ProcessPriorityClass.BelowNormal; } catch { }
+            await validation.WaitForExitAsync();
+            return validation.ExitCode;
         }
 
         PrintUsage();
@@ -222,11 +238,15 @@ public static class Program
         var outDir = Path.Combine(projectRoot, "reports", "artifacts");
         if (!Directory.Exists(outDir)) return;
 
-        foreach (var pq in Directory.EnumerateFiles(outDir, "*.parquet"))
+        var scopedDir = Path.Combine(outDir, "scopes");
+        var analyticalFiles = Directory.Exists(scopedDir)
+            ? Directory.EnumerateFiles(scopedDir, "*.parquet", SearchOption.AllDirectories)
+            : Directory.EnumerateFiles(outDir, "*.parquet");
+        foreach (var group in analyticalFiles.GroupBy(Path.GetFileNameWithoutExtension))
         {
-            var tbl = Path.GetFileNameWithoutExtension(pq);
-            var safe = pq.Replace('\\', '/').Replace("'", "''");
-            db.ExecuteNonQuery($"CREATE OR REPLACE TABLE {tbl} AS SELECT * FROM read_parquet('{safe}');");
+            var tbl = group.Key;
+            var paths = string.Join(",", group.Select(p => "'" + p.Replace('\\', '/').Replace("'", "''") + "'"));
+            db.ExecuteNonQuery($"CREATE OR REPLACE TABLE {tbl} AS SELECT * FROM read_parquet([{paths}], union_by_name=true);");
         }
 
         var obsJson = Path.Combine(outDir, "metric_observations.json");
@@ -236,7 +256,10 @@ public static class Program
                 File.ReadAllText(obsJson),
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } });
             if (items is { Count: > 0 })
+            {
+                db.ExecuteNonQuery("DELETE FROM metric_observations;");
                 db.SaveMetricObservations(items);
+            }
         }
     }
 
@@ -369,7 +392,7 @@ public static class Program
 
     private static void PrintUsage()
     {
-        Console.WriteLine(@"AGI Research — World Archaeologist v0.1
+        Console.WriteLine(@"AGI Research — World Archaeologist v0.1.1
 Usage:
   world-archaeologist discover [--game-dir <path>]
   world-archaeologist inspect --game skyrim-se [--scope <vanilla|base-update|dawnguard|hearthfires|dragonborn|official-dlc|free-cc>]
